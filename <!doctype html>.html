@@ -1,0 +1,1566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Odd Forms</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@600&family=DM+Sans:wght@500;700&family=Space+Mono:wght@700&display=swap">
+<style>
+/* Layout: sticky header with logo slot, full-bleed colour bands, sticker-style cards with thick ink borders and hard shadows, a swimming hero and a pinboard wall */
+:root{
+  --ink:#15112B; --paper:#FFF6E0; --red:#FF4D2E; --yellow:#FFD60A; --blue:#2D5BFF; --pink:#FF3D9A; --mint:#19D3A2; --violet:#7B3FF2; --on-red:#15112B; --on-yellow:#15112B; --on-blue:#ffffff; --on-pink:#15112B; --on-mint:#15112B; --on-violet:#ffffff;
+  --f-display:'Bagel Fat One','Arial Black',system-ui,sans-serif;
+  --f-body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'Space Mono',ui-monospace,Menlo,monospace;
+  --f-hand:'Caveat','Comic Sans MS',cursive;
+  --shadow:5px 5px 0 var(--ink); --r:18px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.55 var(--f-body);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--yellow);z-index:60}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sec{padding-block:clamp(40px,7vw,84px)}
+.sec h2{font-size:clamp(2rem,5.5vw,3.8rem)}
+.sec h2:hover,.phead h1:hover{animation:shake .45s}
+.lede{max-width:56ch;font-size:1.1rem;margin-top:14px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+
+/* header */
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--yellow);border-bottom:3px solid var(--ink)}
+.hdr .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.logo{font-family:var(--f-display);font-size:1.5rem;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto;transition:transform .2s}
+.logo:hover{transform:rotate(-3deg) scale(1.05)}
+.logoslot{width:46px;height:46px;aspect-ratio:auto;flex:none;border:3px solid var(--ink);border-radius:12px;background:var(--paper);display:grid;place-items:center;position:relative;overflow:hidden}
+.logoslot>img{width:100%;height:100%;object-fit:contain;padding:3px}
+.logoslot .mono{font:400 1.6rem var(--f-display)}
+.nav{display:flex;gap:4px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.nav a{display:block;padding:7px 14px;border-radius:999px;text-decoration:none;font-weight:700;border:3px solid transparent}
+.nav a:hover{border-color:var(--ink);background:var(--paper)}
+.nav a.on{background:var(--ink);color:var(--yellow)}
+.menu{display:none}
+.btn{font:700 1rem var(--f-body);display:inline-flex;align-items:center;gap:8px;padding:.6em 1.2em;border-radius:999px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.btn.red{background:var(--red);color:var(--on-red)}.btn.pink{background:var(--pink);color:var(--on-pink)}.btn.yel{background:var(--yellow);color:var(--on-yellow)}.btn.mint{background:var(--mint);color:var(--on-mint)}.btn.blue{background:var(--blue);color:var(--on-blue)}
+.btn.sm{padding:.35em .9em;font-size:.9rem}
+.badge{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--ink);color:var(--yellow);font:700 .8rem var(--f-mono);padding:0 6px}
+.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.35) rotate(-6deg)}}
+
+/* hero */
+.hero{background:var(--blue);color:var(--on-blue);position:relative;overflow:hidden;border-bottom:3px solid var(--ink);
+  background-image:radial-gradient(rgba(255,255,255,.18) 2px,transparent 2.5px);background-size:22px 22px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding-block:clamp(36px,6vw,72px);position:relative;z-index:2}
+.hero h1{font-size:clamp(2.6rem,7vw,5.6rem);letter-spacing:-.01em}
+.hero h1 mark{background:var(--yellow);color:var(--ink);padding:0 .15em;border-radius:.2em;display:inline-block;transform:rotate(-2deg)}
+.swap{display:inline-block;color:var(--yellow)}
+.swap.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.4) rotate(-12deg);opacity:0}70%{transform:scale(1.15) rotate(4deg)}100%{transform:none;opacity:1}}
+.hero .lede{color:var(--on-blue)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.collage{position:relative;width:100%;max-width:560px;margin-inline:auto;aspect-ratio:1/1.08}
+.mascot{position:absolute;left:50%;top:50%;width:50%;translate:-50% -50%;animation:bob 3.2s ease-in-out infinite;z-index:2;cursor:pointer}
+.mascot .slot{border-radius:50% 46% 52% 44%;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:var(--yellow)}
+@keyframes bob{50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes drift{50%{transform:translate(14px,-18px) rotate(14deg)}}
+@keyframes wob{25%{transform:rotate(-6deg) translateY(-9px)}75%{transform:rotate(6deg) translateY(7px)}}
+.sh{position:absolute;z-index:1;pointer-events:none;transform:translate(var(--px,0px),var(--py,0px)) rotate(var(--rot,0deg));transition:transform .3s ease-out}
+.sh i{display:block;width:100%;height:100%;animation:drift var(--t,7s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+.sh svg{width:100%;height:100%;display:block}
+.star{background:var(--mint);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.tri{background:var(--pink);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.dot{background:var(--yellow);border-radius:50%;border:3px solid var(--ink)}
+.ring{border:9px solid var(--violet);border-radius:50%}
+.plus{background:var(--yellow);clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)}
+.fl{position:absolute;z-index:3;cursor:grab;touch-action:none;user-select:none;transform:translate(var(--px,0px),var(--py,0px)) rotate(var(--rot,0deg)) scale(var(--s,1));transition:transform .3s ease-out}
+.fl:hover{--s:1.12;z-index:4}
+.fl.drag{cursor:grabbing;--s:1.15;z-index:5}
+.fl-in{animation:drift var(--t,6s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+.fl.alt .fl-in{animation-name:wob}
+.fl .art{border:3px solid var(--ink);border-radius:var(--br,50%);overflow:hidden;box-shadow:4px 4px 0 var(--ink);background:#fff}
+.fl .art .slot{aspect-ratio:1/1}
+.fl .art .slot svg,.fl .art .slot img{pointer-events:none}
+.fl.meme .fl-in{background:var(--c);color:var(--tc,var(--ink));border:3px solid var(--ink);border-radius:999px;padding:5px 14px;font:400 clamp(.8rem,1.7vw,1.05rem) var(--f-display);white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
+body.editing .fl .slot::after{font-size:.55rem;padding:4px;outline-offset:-4px}
+
+/* ticker */
+.ticker{background:var(--ink);color:var(--yellow);overflow:hidden;border-bottom:3px solid var(--ink);white-space:nowrap}
+.ticker div{display:inline-flex;gap:40px;padding:12px 20px;animation:scroll 26s linear infinite;font:700 1rem var(--f-mono);letter-spacing:.08em}
+.ticker:hover div{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* bands */
+.band-pink{background:var(--pink);color:var(--on-pink)}
+.band-mint{background:var(--mint)}
+.band-yellow{background:var(--yellow)}
+.band-red{background:var(--red);color:var(--on-red)}
+.band-ink{background:var(--ink);color:var(--paper)}
+.row-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.toss{perspective:1000px}
+
+/* cards and slots */
+.card{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s;min-width:0}
+.card:hover{transform:rotate(-1.4deg) translateY(-5px);box-shadow:8px 10px 0 var(--ink)}
+.card:nth-child(even):hover{transform:rotate(1.4deg) translateY(-5px)}
+.toss .card{animation:toss .85s cubic-bezier(.2,.9,.3,1.25) backwards;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes toss{0%{opacity:0;transform:translate3d(var(--tx,0px),-200px,-800px) rotate(var(--tr,-20deg)) scale(.2)}50%{opacity:1}}
+.work{cursor:pointer}
+.slot{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--yellow)}
+.slot>svg,.slot>img{width:100%;height:100%;object-fit:cover;display:block}
+.slot.wide{aspect-ratio:4/3}
+.meta{padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--ink)}
+.meta h3{font-size:1.35rem}
+.meta p{font-size:.95rem}
+.tag{align-self:flex-start;font:700 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--ink);border-radius:999px;padding:2px 10px;background:var(--paper)}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.price{font:700 1.2rem var(--f-mono)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chip{font:700 .95rem var(--f-body);padding:.45em 1.1em;border-radius:999px;border:3px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;transition:transform .12s}
+.chip:hover{transform:rotate(-3deg) scale(1.05)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--yellow)}
+.fly{position:fixed;z-index:97;width:90px;height:90px;border-radius:50%;overflow:hidden;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);pointer-events:none;background:var(--yellow)}
+.fly svg,.fly img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* page heads */
+.phead{border-bottom:3px solid var(--ink);padding-block:clamp(36px,6vw,64px)}
+.phead h1{font-size:clamp(2.6rem,8vw,6rem)}
+
+/* fun wall */
+.bubble{position:relative;background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:28px;box-shadow:var(--shadow);padding:26px 22px;font:400 clamp(1.4rem,3.6vw,2.4rem)/1.1 var(--f-display);min-height:132px;display:grid;place-items:center;text-align:center;text-wrap:balance}
+.bubble::after{content:"";position:absolute;bottom:-26px;left:12%;width:34px;height:34px;background:#fff;border-right:4px solid var(--ink);border-bottom:4px solid var(--ink);transform:rotate(45deg) skew(10deg,10deg)}
+.bubble.shake{animation:shake .45s}
+@keyframes shake{20%{transform:rotate(-2deg) scale(1.02)}60%{transform:rotate(2deg) scale(1.02)}}
+.wallboard{position:relative;border:4px solid var(--ink);border-radius:26px;padding:clamp(30px,5vw,56px) clamp(16px,3vw,40px) clamp(40px,5vw,60px);background-color:color-mix(in srgb,var(--pink) 24%,var(--paper));background-image:radial-gradient(rgba(21,17,43,.14) 1.5px,transparent 2px);background-size:18px 18px;box-shadow:var(--shadow);overflow:hidden;outline:3px dashed rgba(21,17,43,.35);outline-offset:-14px}
+.wd{position:absolute;z-index:0;width:var(--sz,40px);height:var(--sz,40px);animation:drift var(--t,7s) ease-in-out infinite;animation-delay:var(--dl,0s);pointer-events:none}
+.wd svg{width:100%;height:100%;display:block;overflow:visible}
+.wd .f{fill:var(--c,var(--pink));stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.pols{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:38px 26px;perspective:1000px}
+.pol{margin:0;background:#fff;color:var(--ink);padding:12px 12px 14px;border:3px solid var(--ink);box-shadow:4px 6px 0 rgba(21,17,43,.35);transform:rotate(var(--tilt,0deg));transform-origin:50% 8px;position:relative;animation:toss .9s cubic-bezier(.2,.9,.3,1.25) backwards;animation-delay:calc(var(--i,0)*90ms);min-width:0}
+.pol:hover{animation:sway .9s ease-in-out}
+@keyframes sway{0%{transform:rotate(var(--tilt,0deg))}25%{transform:rotate(calc(var(--tilt,0deg) + 6deg))}55%{transform:rotate(calc(var(--tilt,0deg) - 5deg))}100%{transform:rotate(var(--tilt,0deg))}}
+.pin{position:absolute;top:-11px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 10%,var(--pc,var(--blue)) 12%);border:3px solid var(--ink);z-index:2}
+.ph{aspect-ratio:1/1;background:var(--yellow);overflow:hidden;border:2px solid var(--ink)}
+.ph img,.ph svg{width:100%;height:100%;object-fit:cover;display:block}
+.pol figcaption{padding-top:10px}
+.stars{letter-spacing:2px;font-size:1.15rem}
+.note{font:600 1.3rem/1.1 var(--f-hand);margin:4px 0 8px;overflow-wrap:anywhere}
+.who{font:700 .7rem var(--f-mono);text-transform:uppercase;letter-spacing:.06em;opacity:.92;overflow-wrap:anywhere}
+.delp{margin-top:8px;font:700 .72rem var(--f-mono);background:none;border:2px solid var(--ink);border-radius:999px;padding:2px 10px;cursor:pointer;color:var(--ink)}
+.pol.blank{background:transparent;border-style:dashed;box-shadow:none;cursor:pointer;display:grid;place-items:center;min-height:270px;text-align:center;padding:20px}
+.pol.blank b{font:400 1.5rem/1.05 var(--f-display);display:block;margin-bottom:6px}
+.wallnote{position:relative;z-index:1;margin-bottom:22px;font:700 .85rem var(--f-mono)}
+.board{position:relative;height:clamp(300px,50vw,420px);background:var(--paper);border:3px dashed var(--ink);border-radius:var(--r);overflow:hidden;touch-action:none;
+  background-image:linear-gradient(rgba(21,17,43,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(21,17,43,.07) 1px,transparent 1px);background-size:28px 28px}
+.stk{position:absolute;cursor:grab;user-select:none;touch-action:none;font:400 1.2rem var(--f-display);padding:8px 16px;border:3px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);background:var(--c,#fff);color:var(--ink);transition:box-shadow .12s}
+.stk.drag{cursor:grabbing;box-shadow:8px 8px 0 var(--ink);z-index:5}
+.stk.round{width:92px;height:92px;padding:0;border-radius:50%;overflow:hidden}
+.stk.round svg{width:100%;height:100%;display:block;pointer-events:none}
+.hint{font:700 .8rem var(--f-mono);letter-spacing:.05em;opacity:.92}
+
+/* post form & password visibility */
+.lb[hidden],.ebar[hidden],#eyeCtl[hidden]{display:none}
+.lb .formbox{background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:22px;box-shadow:10px 10px 0 var(--ink);width:min(520px,100%);max-height:calc(100% - 8px);overflow:auto;padding:22px;display:grid;gap:12px;animation:pop .35s}
+.formbox h2{font-size:2rem}
+.fld{display:grid;gap:4px;font-weight:700}
+.fld input,.fld select,.fld textarea{font:500 1rem var(--f-body);padding:10px 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+.fld textarea{min-height:90px;resize:vertical}
+.pw-wrap{display:flex;gap:8px;align-items:center}
+.pw-wrap input{flex:1}
+.pw-toggle{flex:none;padding:.55em .85em;font-size:.85rem}
+.starpick{display:flex;gap:6px}
+.starpick button{font-size:1.7rem;line-height:1;background:none;border:0;cursor:pointer;color:var(--ink);padding:2px}
+.fnote{font-size:.85rem;opacity:.95}
+
+/* about / contact */
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,4vw,48px);align-items:start}
+.portrait .slot{border:4px solid var(--ink);border-radius:var(--r);box-shadow:8px 8px 0 var(--ink);aspect-ratio:4/5}
+.para{margin-top:24px;line-height:1.75}
+.brandbox{margin-top:34px;border:3px solid var(--ink);border-radius:var(--r);background:var(--yellow);box-shadow:var(--shadow);padding:20px 22px;display:grid;gap:10px}
+.brandbox p{line-height:1.7}
+.things{margin-top:64px;font-size:clamp(1.5rem,3vw,2rem)}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.pill{border:3px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:700;background:var(--c,#fff);color:var(--pc,var(--ink))}
+.flip{cursor:pointer;padding:18px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;text-align:left;color:inherit;width:100%}
+.flip b{font:400 1.7rem/1.05 var(--f-display)}
+.flip .fb{font-size:1.3rem}
+.fact{background:var(--c);color:var(--t)}
+.fact .hint{opacity:.95}
+.rm,.onlyedit{display:none}
+body.editing .rm,body.editing .onlyedit{display:inline-flex}
+.rm{margin:0 18px 16px}
+body.editing .fact .hint{display:none}
+body.editing .fact .fb[hidden]{display:block!important}
+body.editing .fact .fb::before{content:"Flip side";display:block;font:700 .7rem var(--f-mono);opacity:.75;margin-bottom:2px}
+.mail{font:400 clamp(1.6rem,5vw,3.4rem)/1.05 var(--f-display);overflow-wrap:anywhere;user-select:all}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+
+/* footer */
+.ftr{background:var(--ink);color:var(--paper);padding-block:34px;border-top:3px solid var(--ink)}
+.ftr .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.ftr a{color:var(--yellow);font-weight:700}
+
+/* drawers + lightbox */
+.scrim{position:fixed;inset:0;background:rgba(21,17,43,.6);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--paper);border-left:4px solid var(--ink);z-index:80;transform:translateX(105%);transition:transform .28s cubic-bezier(.3,1.3,.5,1);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px);visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:3px solid var(--ink);background:var(--yellow)}
+.drawer h2{font-size:1.8rem}
+.items{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px}
+.item .slot{width:64px;border-radius:10px;border:2px solid var(--ink)}
+.item b{display:block;line-height:1.15}
+.qty{display:flex;align-items:center;gap:6px;font:700 .95rem var(--f-mono)}
+.qty button{width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);background:var(--yellow);font-weight:700;cursor:pointer;color:var(--ink)}
+.drawer footer{border-top:3px solid var(--ink);padding:16px;display:grid;gap:12px;background:#fff}
+.tot{display:flex;justify-content:space-between;font:400 1.5rem var(--f-display)}
+.empty{text-align:center;padding:30px 10px}
+.themebody{flex:1;overflow:auto;padding:16px;display:grid;gap:18px;align-content:start}
+.themebody h3{font-size:1.2rem;margin-bottom:8px}
+.presets{display:grid;gap:10px}
+.preset{display:flex;align-items:center;gap:10px;padding:8px 12px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;font:700 1rem var(--f-body);text-align:left;transition:transform .12s}
+.preset:hover{transform:translateX(4px)}
+.preset .sws{display:flex;gap:3px;margin-left:auto}
+.preset .sws i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink)}
+.pickers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cp{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:.9rem;border:3px solid var(--ink);border-radius:12px;padding:6px 10px;background:#fff}
+.cp input{width:38px;height:30px;border:0;padding:0;background:none;cursor:pointer}
+.lb{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(21,17,43,.78)}
+.lb .box{background:var(--paper);border:4px solid var(--ink);border-radius:22px;box-shadow:10px 10px 0 var(--ink);width:min(900px,100%);max-height:calc(100% - 8px);overflow:auto;display:grid;grid-template-columns:1fr 1fr;animation:pop .35s}
+.lb .box .slot{aspect-ratio:1/1;height:100%;min-height:260px}
+.lb .info{padding:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.lb h2{font-size:2.2rem}
+.x{margin-left:auto}
+
+/* edit mode + eyes */
+body{padding-bottom:0}
+body.editing{padding-bottom:130px}
+body.editing .slot{cursor:copy}
+body.editing .slot::after{content:"Click or drop an image / GIF";position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px;background:rgba(21,17,43,.55);color:#fff;font:700 .85rem var(--f-mono);outline:3px dashed var(--yellow);outline-offset:-8px;z-index:3}
+body.editing .logoslot::after{content:"Logo";font-size:.6rem;padding:0;outline-offset:-4px}
+body.editing [data-edit],body.editing .ff,body.editing .fb{outline:2px dashed var(--pink);outline-offset:3px;cursor:text}
+body.eyetool .slot::after{display:none}
+body.eyetool .slot{cursor:crosshair}
+body.alttool .slot::after{content:"Click to describe this picture"}
+.eyes{position:absolute;inset:0;pointer-events:none;z-index:2}
+.ge{position:absolute;aspect-ratio:1/1;transform:translate(-50%,-50%);background:#fff;border:2px solid var(--ink);border-radius:50%;overflow:hidden}
+.pp{position:absolute;left:50%;top:50%;width:48%;height:48%;margin:-24% 0 0 -24%;background:var(--ink);border-radius:50%}
+.pp::after{content:"";position:absolute;left:18%;top:14%;width:26%;height:26%;background:#fff;border-radius:50%}
+body.eyetool .ge{pointer-events:auto;cursor:no-drop}
+.ebar{position:fixed;left:0;right:0;bottom:0;z-index:75;background:var(--ink);color:var(--paper);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));font-weight:700;font-size:.9rem}
+.ebar label{display:inline-flex;gap:6px;align-items:center}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--yellow);padding:10px 18px;border-radius:999px;font:700 .9rem var(--f-mono);z-index:100;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* owner notes, legal pages, orders, consent */
+.edonly{display:none}
+body.editing .edonly{display:block}
+.todo{background:var(--yellow);color:var(--ink);padding:0 .3em;border-radius:.3em;font-weight:700}
+.prose{max-width:74ch}
+.prose h2{font-size:1.6rem;margin:36px 0 10px}
+.prose h3{font-size:1.2rem;margin:20px 0 8px}
+.prose p,.prose li{margin:0 0 12px;line-height:1.7}
+.prose ul{padding-left:22px;margin:0 0 12px}
+.prose a{text-decoration:underline;font-weight:700}
+.draftbar{border:3px dashed var(--ink);border-radius:var(--r);padding:12px 16px;background:var(--yellow);color:var(--ink);margin-bottom:22px;font-weight:700;max-width:74ch}
+.ostat{border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);background:#fff;color:var(--ink);padding:18px;display:grid;gap:8px;margin-bottom:22px}
+.ostat h2,.ostat h3{margin:0}
+.ofrm{display:grid;gap:12px;max-width:420px;margin-bottom:22px}
+.pbadge{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:2px 12px;font:700 .8rem var(--f-mono);background:var(--paper);color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:.95rem}
+.chk input{width:22px;height:22px;margin-top:2px;flex:none}
+.chk a{text-decoration:underline;font-weight:700}
+.item2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:3px solid var(--ink);border-radius:12px;padding:8px 12px;background:#fff}
+.lb .formbox.wide{width:min(680px,100%)}
+.consent{position:fixed;left:0;right:0;bottom:0;z-index:76;background:var(--paper);color:var(--ink);border-top:4px solid var(--ink);padding-top:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.consent p{max-width:70ch;flex:1 1 320px;font-size:.95rem}
+.consent a{text-decoration:underline;font-weight:700}
+.ownerbadge{font:700 .75rem var(--f-mono);background:var(--mint);color:var(--on-mint);border:2px solid var(--ink);border-radius:999px;padding:2px 10px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.linkbtn{background:none;border:0;color:var(--yellow);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+.bizcard{max-width:520px;margin-top:24px}
+@media (max-width:820px){
+  .hero .wrap,.split,.lb .box{grid-template-columns:1fr}
+  .collage{max-width:400px}
+  .menu{display:inline-flex}
+  .nav{display:none;width:100%;order:9;padding-bottom:6px}
+  .nav.open{display:flex}
+  .lb .box .slot{min-height:0;aspect-ratio:4/3}
+}
+@media (max-width:560px){.xs-hide{display:none}.pickers{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Home"><span class="slot logoslot" data-slot="logo" data-alt="Odd Forms logo"><span class="mono">O</span></span><span data-edit="studio">Odd Forms</span></a>
+    <ul class="nav" id="nav"></ul>
+    <span class="ownerbadge" id="ownerBadge" data-owner hidden>Signed in as owner</span>
+    <button class="btn sm" id="themeBtn" type="button" data-owner hidden aria-label="Change site colours">Colours</button>
+    <button class="btn sm" id="editBtn" type="button" data-owner hidden aria-pressed="false" aria-label="Edit this site (owner only)">Edit site</button>
+    <button class="btn sm yel" id="cartBtn" type="button" aria-label="Open cart, 0 items">Cart <span class="badge" id="count">0</span></button>
+    <button class="btn sm menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">Menu</button>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="page" data-page="home">
+  <div class="hero">
+    <div class="sh" style="left:30%;top:4%;width:34px;height:34px;--rot:15deg;--t:6s" data-d="1.5"><i class="star" style="background:var(--yellow)"></i></div>
+    <div class="sh" style="left:62%;top:90%;width:52px;height:52px;--t:8s;--dl:-2s" data-d="1.3"><i class="ring" style="border-color:var(--pink)"></i></div>
+    <div class="sh" style="left:3%;top:60%;width:40px;height:40px;--rot:-10deg;--dl:-3s" data-d="1.7"><i class="tri" style="background:var(--yellow)"></i></div>
+    <div class="sh" style="left:96%;top:20%;width:38px;height:38px;--t:6.5s;--dl:-1s" data-d="1.9"><i class="dot" style="background:var(--pink)"></i></div>
+    <div class="sh" style="left:44%;top:94%;width:120px;height:40px;--rot:5deg;--t:9s;--dl:-4s" data-d="1.4"><i><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M6 20 q14 -20 28 0 t28 0 t28 0 t22 0" fill="none" stroke="#19D3A2" stroke-width="8" stroke-linecap="round"/></svg></i></div>
+    <div class="sh" style="left:14%;top:93%;width:36px;height:36px;--rot:20deg;--t:7s;--dl:-2s" data-d="1.6"><i class="star"></i></div>
+    <div class="sh" style="left:52%;top:50%;width:30px;height:30px;--rot:8deg;--t:7s;--dl:-3s" data-d="1.2"><i class="plus" style="background:var(--mint)"></i></div>
+    <div class="sh" style="left:54%;top:5%;width:70px;height:70px;--rot:10deg" data-d="1.4"><i class="star"></i></div>
+    <div class="sh" style="left:40%;top:7%;width:56px;height:56px;--rot:-8deg;--t:8s;--dl:-2s" data-d="2"><i class="tri"></i></div>
+    <div class="sh" style="left:47%;top:86%;width:44px;height:44px;--t:6s;--dl:-1s" data-d="1.8"><i class="dot"></i></div>
+    <div class="sh" style="left:95%;top:46%;width:64px;height:64px;--t:9s;--dl:-3s" data-d="1.2"><i class="ring"></i></div>
+    <div class="sh" style="left:90%;top:3%;width:46px;height:46px;--rot:12deg;--dl:-4s" data-d="2.2"><i class="plus"></i></div>
+    <div class="sh" style="left:24%;top:91%;width:130px;height:44px;--rot:-6deg;--t:8s" data-d="1.6"><i><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M6 20 q14 -20 28 0 t28 0 t28 0 t22 0" fill="none" stroke="#FFD60A" stroke-width="8" stroke-linecap="round"/></svg></i></div>
+    <div class="sh" style="left:2%;top:8%;width:48px;height:48px;--rot:20deg;--t:7s;--dl:-5s" data-d="1.3"><i class="plus" style="background:var(--pink)"></i></div>
+    <div class="wrap">
+      <div>
+        <h1>Hi, I'm <mark data-edit="name">Odzi</mark>. I draw <span class="swap" id="swap">weird</span> things for loud people.</h1>
+        <p class="lede" data-edit="tagline">Illustrator, sticker maker and professional doodler. Browse the work, grab a print, or hire me to draw your next big idea.</p>
+        <div class="cta">
+          <a class="btn yel" href="#work" data-pop>See my work</a>
+          <a class="btn pink" href="#shop" data-pop>Shop prints</a>
+          <a class="btn" href="#fun">Fun wall</a>
+        </div>
+      </div>
+      <div class="collage" id="collage">
+        <div class="mascot" id="mascot" title="Poke me"><div class="slot" data-slot="hero" data-seed="3" data-alt="Featured illustration"></div></div>
+        <div class="sh" style="left:30%;top:12%;width:9%;aspect-ratio:1;--rot:12deg;--t:6s" data-d="1.4"><i class="star" style="background:var(--yellow)"></i></div>
+        <div class="sh" style="left:58%;top:6%;width:8%;aspect-ratio:1;--rot:-10deg;--t:7s;--dl:-2s" data-d="1.8"><i class="tri"></i></div>
+        <div class="sh" style="left:42%;top:84%;width:7%;aspect-ratio:1;--t:6s;--dl:-1s" data-d="2"><i class="dot" style="background:var(--mint)"></i></div>
+        <div class="sh" style="left:86%;top:30%;width:10%;aspect-ratio:1;--t:8s;--dl:-3s" data-d="1.2"><i class="ring" style="border-color:var(--yellow)"></i></div>
+        <div class="sh" style="left:14%;top:30%;width:9%;aspect-ratio:1;--rot:18deg;--t:7s;--dl:-4s" data-d="1.6"><i class="plus" style="background:var(--pink)"></i></div>
+        <div class="sh" style="left:74%;top:56%;width:8%;aspect-ratio:1;--rot:-12deg;--t:6.5s;--dl:-2s" data-d="1.7"><i class="star" style="background:var(--pink)"></i></div>
+        <div class="sh" style="left:28%;top:74%;width:9%;aspect-ratio:1;--rot:8deg;--t:7.5s;--dl:-5s" data-d="1.3"><i class="tri" style="background:var(--yellow)"></i></div>
+        <div class="sh" style="left:92%;top:78%;width:9%;aspect-ratio:1;--t:9s;--dl:-1s" data-d="1.1"><i class="ring" style="border-color:var(--mint)"></i></div>
+        <div class="sh" style="left:50%;top:-2%;width:7%;aspect-ratio:1;--rot:25deg;--t:6s;--dl:-3s" data-d="2"><i class="plus"></i></div>
+        <div class="sh" style="left:-3%;top:20%;width:7%;aspect-ratio:1;--t:7s;--dl:-2s" data-d="1.5"><i class="dot" style="background:var(--pink)"></i></div>
+        <div class="fl" style="left:21%;top:17%;width:15%;--rot:-10deg;--t:6.4s;--dl:-2s" data-d="1.3"><div class="fl-in art"><div class="slot" data-slot="w1" data-seed="1" data-alt="Mango Monster illustration"></div></div></div>
+        <div class="fl alt" style="left:63%;top:20%;width:15%;--rot:9deg;--br:24%;--t:7.2s;--dl:-1s" data-d="1.4"><div class="fl-in art"><div class="slot" data-slot="w2" data-seed="2" data-alt="Night Market illustration"></div></div></div>
+        <div class="fl alt xs-hide" style="left:19%;top:62%;width:15%;--rot:8deg;--br:24%;--t:6.8s;--dl:-3s" data-d="1.2"><div class="fl-in art"><div class="slot" data-slot="w3" data-seed="3" data-alt="Tiny Moods illustration"></div></div></div>
+        <div class="fl xs-hide" style="left:62%;top:60%;width:16%;--rot:-6deg;--t:7s;--dl:-4s" data-d="1.5"><div class="fl-in art"><div class="slot" data-slot="w4" data-seed="4" data-alt="Monday Again illustration"></div></div></div>
+        <div class="fl meme" style="left:40%;top:-3%;--rot:4deg;--c:var(--yellow);--t:5.5s;--dl:-2s" data-d="1.6"><div class="fl-in" data-edit="hm9">ctrl+z</div></div>
+        <div class="fl meme alt" style="left:20%;top:48%;--rot:-7deg;--c:var(--pink);--tc:var(--on-pink);--t:6s;--dl:-1s" data-d="1.9"><div class="fl-in" data-edit="hm10">vibes only</div></div>
+        <div class="fl meme" style="left:72%;top:52%;--rot:6deg;--c:var(--mint);--t:5.2s;--dl:-3s" data-d="1.7"><div class="fl-in" data-edit="hm11">snack time</div></div>
+        <div class="fl meme alt xs-hide" style="left:46%;top:38%;--rot:-5deg;--c:#fff;--t:6.6s;--dl:-2s" data-d="2.1"><div class="fl-in" data-edit="hm12">one more layer</div></div>
+        <div class="fl meme xs-hide" style="left:22%;top:86%;--rot:7deg;--c:var(--violet);--tc:var(--on-violet);--t:5.8s;--dl:-4s" data-d="1.8"><div class="fl-in" data-edit="hm13">plot twist</div></div>
+        <div class="fl meme alt" style="left:78%;top:88%;--rot:-8deg;--c:var(--yellow);--t:6.2s;--dl:-1s" data-d="1.5"><div class="fl-in" data-edit="hm14">oops</div></div>
+        <div class="fl meme xs-hide" style="left:50%;top:8%;--rot:-4deg;--c:var(--mint);--t:5.6s;--dl:-3s" data-d="1.9"><div class="fl-in" data-edit="hm15">it is fine</div></div>
+        <div class="fl meme alt xs-hide" style="left:-4%;top:84%;--rot:5deg;--c:var(--pink);--tc:var(--on-pink);--t:6.4s;--dl:-2s" data-d="1.3"><div class="fl-in" data-edit="hm16">tiny but mighty</div></div>
+        <div class="fl" style="left:1%;top:2%;width:21%;--rot:-9deg;--t:6s" data-d="1.2"><div class="fl-in art"><div class="slot" data-slot="w5" data-seed="5" data-alt="Captain Noodle illustration"></div></div></div>
+        <div class="fl alt" style="left:78%;top:1%;width:21%;--rot:8deg;--br:24%;--t:7s;--dl:-2s" data-d="1.5"><div class="fl-in art"><div class="slot" data-slot="w6" data-seed="6" data-alt="Rooftop Radio illustration"></div></div></div>
+        <div class="fl alt" style="left:0%;top:45%;width:19%;--rot:7deg;--br:24%;--t:6.5s;--dl:-1s" data-d="1.4"><div class="fl-in art"><div class="slot" data-slot="w7" data-seed="7" data-alt="Plant Parents illustration"></div></div></div>
+        <div class="fl" style="left:80%;top:44%;width:19%;--rot:-7deg;--t:7.5s;--dl:-3s" data-d="1.1"><div class="fl-in art"><div class="slot" data-slot="w8" data-seed="8" data-alt="Brain Weather illustration"></div></div></div>
+        <div class="fl xs-hide" style="left:5%;top:78%;width:21%;--rot:6deg;--br:24%;--t:7s;--dl:-4s" data-d="1.3"><div class="fl-in art"><div class="slot" data-slot="h5" data-seed="25" data-alt="Illustration"></div></div></div>
+        <div class="fl alt xs-hide" style="left:75%;top:79%;width:21%;--rot:-8deg;--t:6.2s;--dl:-2s" data-d="1.6"><div class="fl-in art"><div class="slot" data-slot="h6" data-seed="26" data-alt="Illustration"></div></div></div>
+        <div class="fl meme alt" style="left:28%;top:3%;--rot:-6deg;--c:var(--pink);--tc:var(--on-pink);--t:5s" data-d="1.8"><div class="fl-in" data-edit="hm1">send help</div></div>
+        <div class="fl meme" style="left:55%;top:13%;--rot:5deg;--c:var(--mint);--t:6s;--dl:-2s" data-d="1.5"><div class="fl-in" data-edit="hm2">no thoughts</div></div>
+        <div class="fl meme alt" style="left:-1%;top:30%;--rot:-8deg;--c:var(--yellow);--t:5.5s;--dl:-1s" data-d="2"><div class="fl-in" data-edit="hm3">me at 3am</div></div>
+        <div class="fl meme" style="left:68%;top:30%;--rot:7deg;--c:var(--violet);--tc:var(--on-violet);--t:6.5s;--dl:-3s" data-d="1.7"><div class="fl-in" data-edit="hm4">ship it</div></div>
+        <div class="fl meme alt xs-hide" style="left:2%;top:69%;--rot:-4deg;--c:#fff;--t:5s;--dl:-4s" data-d="2.2"><div class="fl-in" data-edit="hm5">v2_FINAL</div></div>
+        <div class="fl meme xs-hide" style="left:64%;top:69%;--rot:6deg;--c:var(--yellow);--t:6s;--dl:-1s" data-d="1.9"><div class="fl-in" data-edit="hm6">more orange</div></div>
+        <div class="fl meme alt" style="left:34%;top:91%;--rot:3deg;--c:var(--pink);--tc:var(--on-pink);--t:5.5s;--dl:-3s" data-d="1.4"><div class="fl-in" data-edit="hm7">brb crying</div></div>
+        <div class="fl meme xs-hide" style="left:36%;top:79%;--rot:-5deg;--c:var(--mint);--t:6.8s;--dl:-2s" data-d="1.6"><div class="fl-in" data-edit="hm8">draw loud</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="tick"></div></div>
+
+  <div class="sec band-pink"><div class="wrap">
+    <div class="row-head"><h2>Fresh from the tablet</h2><a class="btn yel" href="#work">All work</a></div>
+    <div class="grid" id="homeWork"></div>
+  </div></div>
+
+  <div class="sec band-mint"><div class="wrap">
+    <div class="row-head"><h2>Take a piece home</h2><a class="btn pink" href="#shop">Whole shop</a></div>
+    <div class="grid toss" id="homeShop"></div>
+  </div></div>
+
+  <div class="sec band-yellow"><div class="wrap">
+    <h2>Need a laugh?</h2>
+    <p class="lede">The Fun Wall has a random designer-life joke button, a wall of visitor notes and a sticker board to mess with.</p>
+    <div class="cta"><a class="btn red" href="#fun" data-pop>Enter the fun wall</a></div>
+  </div></div>
+</section>
+
+<!-- WORK -->
+<section class="page" data-page="work" hidden>
+  <div class="phead band-red"><div class="wrap"><h1>Work</h1><p class="lede" data-edit="workIntro">Characters, posters, stickers and editorial pieces. Click anything for the big view.</p></div></div>
+  <div class="ticker" aria-hidden="true"><div class="tick"></div></div>
+  <div class="sec"><div class="wrap">
+    <div class="chips" id="workChips" role="group" aria-label="Filter work"></div>
+    <div class="grid" id="workGrid"></div>
+  </div></div>
+</section>
+
+<!-- SHOP -->
+<section class="page" data-page="shop" hidden>
+  <div class="phead band-mint"><div class="wrap"><h1>Shop</h1><p class="lede" data-edit="shopIntro">Prints, sticker packs, posters and digital goodies, all drawn by me.</p></div></div>
+  <div class="ticker" aria-hidden="true"><div class="tick"></div></div>
+  <div class="sec"><div class="wrap">
+    <div class="draftbar" data-owner hidden>Owner note: these are sample products. In Edit site mode you can change each name, description and price, and swap the pictures. Customers cannot pay on this site until you add a payment link.</div>
+    <p class="hint" style="margin-bottom:18px">Questions about an order? <a href="#orders">Track an order</a> · <a href="#refunds">Refunds</a></p>
+    <div class="chips" id="shopChips" role="group" aria-label="Filter shop"></div>
+    <div class="grid toss" id="shopGrid"></div>
+  </div></div>
+</section>
+
+<!-- FUN WALL -->
+<section class="page" data-page="fun" hidden>
+  <div class="phead band-yellow"><div class="wrap"><h1>Fun Wall</h1><p class="lede" data-edit="funIntro">A random designer-life joke button, a wall of visitor notes, and a sticker board to mess with.</p></div></div>
+  <div class="ticker" aria-hidden="true"><div class="tick"></div></div>
+  <div class="sec"><div class="wrap">
+    <div class="bubble" id="bubble">Press the chaos button</div>
+    <div class="cta" style="margin-top:44px"><button class="btn red" id="chaos" type="button">Show a random joke</button></div>
+  </div></div>
+  <div class="sec band-pink"><div class="wrap">
+    <div class="row-head"><div><h2>Wall of love</h2><p class="lede" data-edit="wallIntro">Notes and photos from visitors and customers. Want to leave one? Write a note and it is pinned here.</p></div><button class="btn yel" id="pinBtn" type="button">Write a note for the wall</button></div>
+    <div class="wallboard" id="wallboard">
+      <div class="wallnote" id="wallNote" hidden></div>
+      <div class="pols" id="pols"></div>
+    </div>
+    <p class="fnote" style="margin-top:14px">Notes are written by visitors. They are not checked before they appear and are not proof of a purchase.</p>
+  </div></div>
+  <div class="sec band-ink"><div class="wrap">
+    <div class="row-head"><div><h2>Sticker board</h2><p class="hint" style="margin-top:10px">DRAG THE STICKERS AROUND</p></div><div class="cta" style="margin:0"><button class="btn yel" id="addStk" type="button">Add a sticker</button><button class="btn sm onlyedit" id="saveStk" type="button">Save sticker layout</button></div></div>
+    <div class="board" id="board"></div>
+  </div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" data-page="about" hidden>
+  <div class="phead" style="background:var(--blue);color:var(--on-blue)"><div class="wrap"><h1>About</h1></div></div>
+  <div class="ticker" aria-hidden="true"><div class="tick"></div></div>
+  <div class="sec"><div class="wrap split">
+    <div class="portrait"><div class="slot" data-slot="portrait" data-seed="9" data-alt="Portrait of the illustrator"></div></div>
+    <div>
+      <h2 data-edit="aboutHead">Pencil first, panic later.</h2>
+      <p class="lede para" data-edit="bio1">I'm an illustrator who loves bold colour, silly faces and anything that makes people smile on the way past. Replace this with your story: where you studied, what you draw and what gets you out of bed.</p>
+      <p class="lede para" data-edit="bio2">I take commissions for characters, posters, packaging and editorial work, and I sell prints and stickers in the shop.</p>
+      <div class="brandbox"><span class="tag">The brand</span><p data-edit="brandP">Tell people about Odd Forms here: why you started it, what makes it different and what people get when they buy from you. Two or three friendly sentences is plenty.</p></div>
+      <h3 class="things">Things I can do</h3>
+      <div class="pills" id="skills"></div>
+    </div>
+  </div></div>
+  <div class="sec band-ink"><div class="wrap">
+    <div class="row-head"><h2>Fun facts (tap to flip)</h2><button class="btn yel onlyedit" id="addFact" type="button">Add a fun fact</button></div>
+    <div class="grid" id="facts"></div>
+  </div></div>
+  <div class="sec" id="contactSec"><div class="wrap">
+    <h2>Say hi</h2>
+    <p class="hint" style="margin-top:12px">COMMISSIONS, COLLABS, SILLY IDEAS</p>
+    <p class="mail" id="mail" style="margin-top:12px"></p>
+    <div class="links"><button class="btn yel" id="copyMail" type="button">Copy email address</button><span id="soc" style="display:contents"></span></div>
+    <div class="card bizcard" id="bizBlock"></div>
+  </div></div>
+  <div class="sec band-yellow"><div class="wrap">
+    <h2>What I take on</h2>
+    <div class="grid" style="margin-top:24px">
+      <div class="card"><div class="meta" style="border:0"><span class="tag">Quick</span><h3>Sticker set</h3><p data-edit="c1">A pack of 6 to 10 matching stickers in your brand colours.</p></div></div>
+      <div class="card"><div class="meta" style="border:0"><span class="tag">Bold</span><h3>Poster &amp; print art</h3><p data-edit="c2">Eye-catching illustration for gigs, cafés, launches and walls.</p></div></div>
+      <div class="card"><div class="meta" style="border:0"><span class="tag">Custom</span><h3>Characters &amp; mascots</h3><p data-edit="c3">Distinctive characters with personality for products and campaigns.</p></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- BLANK TEMPLATE PAGE: open it at #blank. Copy this block to make a new page. -->
+<section class="page" data-page="blank" hidden>
+  <div class="phead band-mint"><div class="wrap"><h1 data-edit="blankTitle">New page title</h1><p class="lede" data-edit="blankIntro">One line about what this page is for.</p></div></div>
+  <div class="sec"><div class="wrap split">
+    <div class="card"><div class="slot wide" data-slot="blank1" data-seed="31"></div></div>
+    <div><h2 data-edit="blankH">A heading</h2><p class="lede" data-edit="blankP">Write a few lines here. Next to it sits a frame you can fill with a picture or a GIF in Edit mode.</p></div>
+  </div></div>
+  <div class="sec band-pink"><div class="wrap"><div class="grid">
+    <div class="card"><div class="slot wide" data-slot="blank2" data-seed="32"></div><div class="meta"><h3 data-edit="blankC1">Caption one</h3></div></div>
+    <div class="card"><div class="slot wide" data-slot="blank3" data-seed="33"></div><div class="meta"><h3 data-edit="blankC2">Caption two</h3></div></div>
+    <div class="card"><div class="slot wide" data-slot="blank4" data-seed="34"></div><div class="meta"><h3 data-edit="blankC3">Caption three</h3></div></div>
+  </div></div></div>
+</section>
+
+<!-- LEGAL AND ORDER PAGES -->
+<section class="page" data-page="privacy" hidden><div class="phead band-yellow"><div class="wrap"><h1>Privacy Policy</h1></div></div><div class="sec"><div class="wrap prose" id="pg-privacy"></div></div></section>
+<section class="page" data-page="terms" hidden><div class="phead band-yellow"><div class="wrap"><h1>Terms and Conditions</h1></div></div><div class="sec"><div class="wrap prose" id="pg-terms"></div></div></section>
+<section class="page" data-page="cookies" hidden><div class="phead band-yellow"><div class="wrap"><h1>Cookie Policy</h1></div></div><div class="sec"><div class="wrap prose" id="pg-cookies"></div></div></section>
+<section class="page" data-page="refunds" hidden><div class="phead band-yellow"><div class="wrap"><h1>Refunds and Returns</h1></div></div><div class="sec"><div class="wrap prose" id="pg-refunds"></div></div></section>
+<section class="page" data-page="orders" hidden>
+  <div class="phead band-mint"><div class="wrap"><h1>Track an order</h1><p class="lede">Enter the order code from your confirmation email to see your order status, payment status and tracking link.</p></div></div>
+  <div class="sec"><div class="wrap prose">
+    <div class="ostat" id="payStatus"></div>
+    <form class="ofrm" id="ordForm"><label class="fld">Order code<input id="ordCode" maxlength="24" autocomplete="off" placeholder="Example: DP-7K3Q9X2M"></label><button class="btn mint" type="submit">Check order status</button></form>
+    <div id="ordResult" role="status" aria-live="polite"></div>
+    <h2>What the statuses mean</h2><div id="ordHelp"></div>
+    <p>Cannot find your code? Email <span id="ordMail"></span> and include the name you ordered under.</p>
+  </div></div>
+</section>
+</main>
+
+<footer class="ftr"><div class="wrap">
+  <span><b data-edit="studio">Odd Forms</b> <span id="ftrLine"></span></span>
+  <nav aria-label="Footer"><a href="#work">Work</a> · <a href="#shop">Shop</a> · <a href="#contact">Contact</a> · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a> · <a href="#cookies">Cookies</a> · <a href="#refunds">Refunds</a> · <a href="#orders">Track an order</a> · <button class="linkbtn" id="cookieSet" type="button">Cookie settings</button></nav>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="cart" aria-label="Shopping cart" aria-hidden="true">
+  <header><h2>Your cart</h2><button class="btn sm" data-closepanel type="button" aria-label="Close cart">Close</button></header>
+  <div class="items" id="items"></div>
+  <footer><div class="tot"><span>Total</span><span id="total">0</span></div><div id="checkout"></div></footer>
+</aside>
+<aside class="drawer" id="themeD" aria-label="Colours" aria-hidden="true">
+  <header><h2>Colours</h2><button class="btn sm" data-closepanel type="button" aria-label="Close colours panel">Close</button></header>
+  <div class="themebody">
+    <div><h3>Presets</h3><div class="presets" id="presets"></div></div>
+    <div><h3>Make your own</h3><div class="pickers" id="pickers"></div></div>
+    <p class="fnote">Colour changes are saved for the site. Text colours switch between dark and white automatically so they stay readable.</p>
+  </div>
+</aside>
+<div class="lb" id="lb" hidden></div>
+<div class="lb" id="postLb" hidden>
+  <form class="formbox" id="postForm" role="dialog" aria-label="Pin a note">
+    <h2>Pin a note</h2>
+    <label class="fld">Your name<input id="pName" maxlength="30" autocomplete="off" placeholder="First name is fine"></label>
+    <label class="fld">What did you get?<select id="pItem"></select></label>
+    <div class="fld">How was it?<div class="starpick" id="starpick" role="group" aria-label="Rating"></div></div>
+    <label class="fld">Your note<textarea id="pText" maxlength="160" placeholder="Say something nice, or something honest"></textarea></label>
+    <label class="fld">A photo (optional)<input id="pPhoto" type="file" accept="image/*"></label>
+    <p class="fnote">Only add a photo you took yourself. Please keep other people's faces and personal details out of it.</p>
+    <label class="chk"><input type="checkbox" id="pAgree" required><span>I agree that my name, note, rating and photo are shown publicly on this wall. I have read the <a href="#privacy" data-close>Privacy Policy</a>. I can ask for my note to be removed at any time.</span></label>
+    <p class="fnote" id="postNote"></p>
+    <div class="cta" style="margin-top:0"><button class="btn pink" type="submit">Pin my note</button><button class="btn" type="button" data-close>Cancel</button></div>
+  </form>
+</div>
+<div class="ebar" id="ebar" hidden>
+  <span id="ehint"></span>
+  <button class="btn sm blue" id="eyeBtn" type="button" aria-pressed="false">Eye tool: off</button>
+  <span id="eyeCtl" hidden><label>Size <input id="eyeS" type="range" min="6" max="34" value="16"></label> <label>Gap <input id="eyeG" type="range" min="0" max="34" value="18"></label></span>
+  <button class="btn sm" id="altBtn" type="button" aria-pressed="false">Picture descriptions: off</button>
+  <button class="btn sm" id="bizBtn" type="button">Business details</button>
+  <button class="btn sm" id="ordBtn" type="button">Orders</button>
+  <span class="ownerbadge" id="ownerBadge2">Signed in as owner</span>
+  <button class="btn sm" id="pwBtn" type="button">Change edit password</button>
+  <button class="btn sm" id="lockBtn" type="button">Lock editing</button>
+  <button class="btn sm yel" id="resetEdits" type="button">Reset site to defaults</button>
+  <button class="btn sm mint" id="doneEdit" type="button">Done editing</button>
+</div>
+<div class="consent" id="consent" role="region" aria-label="Storage choices" hidden>
+  <p>This site adds no advertising or analytics cookies. It saves your cart in your browser so it is still there when you come back. If you agree, it can also keep notes you write on this device. Fonts load from Google Fonts. See the <a href="#cookies">Cookie Policy</a>.</p>
+  <div class="cta" style="margin:0"><button class="btn sm" type="button" data-consent="essential">Essential only</button><button class="btn sm yel" type="button" data-consent="all">Accept optional storage</button></div>
+</div>
+
+<!-- OWNER LOGIN & PASSWORD MODAL (with email + show/hide password toggle) -->
+<div class="lb" id="lockLb" hidden>
+  <form class="formbox" id="lockForm" role="dialog" aria-label="Owner access">
+    <h2 id="lkTitle">Unlock editing</h2>
+    <p class="fnote" id="lkNote"></p>
+    <label class="fld" id="lkEmailRow">Owner email<input id="lkEmail" type="email" autocomplete="username" placeholder="you@example.com"></label>
+    <label class="fld">Password
+      <div class="pw-wrap">
+        <input id="lkPw" type="password" autocomplete="current-password">
+        <button class="btn sm pw-toggle" type="button" data-pw-for="lkPw" aria-pressed="false">Show</button>
+      </div>
+    </label>
+    <label class="fld" id="lkRow2" hidden>Repeat password
+      <div class="pw-wrap">
+        <input id="lkPw2" type="password" autocomplete="new-password">
+        <button class="btn sm pw-toggle" type="button" data-pw-for="lkPw2" aria-pressed="false">Show</button>
+      </div>
+    </label>
+    <div class="cta" style="margin-top:0"><button class="btn mint" type="submit" id="lkGo">Unlock</button><button class="btn" type="button" data-close>Cancel</button></div>
+  </form>
+</div>
+
+<div class="lb" id="altLb" hidden>
+  <form class="formbox" id="altForm" role="dialog" aria-label="Describe this picture">
+    <h2>Describe this picture</h2>
+    <label class="fld">Short description for people who cannot see it<input id="altIn" maxlength="140" autocomplete="off" placeholder="Example: a purple monster eating noodles"></label>
+    <p class="fnote">Leave it empty if the picture is only decoration.</p>
+    <div class="cta" style="margin-top:0"><button class="btn mint" type="submit">Save description</button><button class="btn" type="button" data-close>Cancel</button></div>
+  </form>
+</div>
+<div class="lb" id="bizLb" hidden>
+  <form class="formbox wide" id="bizForm" role="dialog" aria-label="Business details">
+    <h2>Business details</h2>
+    <p class="fnote">These fill in your Privacy, Terms, Cookie and Refund pages, the Contact page and the footer. Only add details you are happy to show publicly.</p>
+    <div id="bizFields" style="display:grid;gap:12px"></div>
+    <div class="cta" style="margin-top:0"><button class="btn mint" type="submit">Save details</button><button class="btn" type="button" data-close>Cancel</button></div>
+  </form>
+</div>
+<div class="lb" id="ordLb" hidden>
+  <form class="formbox wide" id="ordMgr" role="dialog" aria-label="Orders">
+    <h2>Orders</h2>
+    <p class="fnote">Customers see only the code, the statuses, your note and the tracking link. Never put names, addresses or phone numbers here. Send the code to the customer by email.</p>
+    <label class="fld">Order code<span style="display:flex;gap:8px"><input id="oCode" maxlength="24" autocomplete="off"><button class="btn sm" type="button" id="oNew">New code</button></span></label>
+    <label class="fld">Order status<select id="oStatus"></select></label>
+    <label class="fld">Payment status<select id="oPay"></select></label>
+    <label class="fld">Tracking link (https, optional)<input id="oTrack" type="url" placeholder="https://"></label>
+    <label class="fld">Short note for the customer (optional)<input id="oNote" maxlength="140"></label>
+    <div class="cta" style="margin-top:0"><button class="btn mint" type="submit">Save order</button><button class="btn" type="button" data-close>Close</button></div>
+    <div id="oList" style="display:grid;gap:10px"></div>
+  </form>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+'use strict';
+/* =====================================================================
+   OWNER TEMPLATE SETTINGS — EDIT THESE EASILY
+   - Set ownerEmail to your email address (or leave empty '' to accept any
+     non-empty email when setting/unlocking).
+   - You can also set a defaultPassword if you want one pre-configured, or
+     leave defaultPassword: '' to set your password on first unlock.
+   ===================================================================== */
+const OWNER_TEMPLATE={
+  ownerEmail:'your-email@example.com',
+  defaultPassword:''
+};
+
+const CONFIG={
+  currency:'₹',
+  checkoutUrl:''   // paste a payment link here when you are ready to take orders
+};
+const PAGES=[{id:'home',label:'Home'},{id:'work',label:'Work'},{id:'shop',label:'Shop'},{id:'fun',label:'Fun Wall'},{id:'about',label:'About & Contact'}];
+const WORKDESC='Add a short description of this piece.';
+const WORK=[
+  {id:'w1',cat:'Characters',title:'Mango Monster'},
+  {id:'w2',cat:'Posters',title:'Night Market'},
+  {id:'w3',cat:'Stickers',title:'Tiny Moods'},
+  {id:'w4',cat:'Editorial',title:'Monday Again'},
+  {id:'w5',cat:'Characters',title:'Captain Noodle'},
+  {id:'w6',cat:'Posters',title:'Rooftop Radio'},
+  {id:'w7',cat:'Stickers',title:'Plant Parents'},
+  {id:'w8',cat:'Editorial',title:'Brain Weather'}
+].map((w,i)=>({desc:WORKDESC,...w,seed:i+1}));
+const PRODDESC='Add size, material and finish.';
+const SHOP=[
+  {id:'p1',type:'Prints',title:'Mango Monster Print',price:799},
+  {id:'p2',type:'Stickers',title:'Tiny Moods Pack',price:249},
+  {id:'p3',type:'Posters',title:'Night Market Poster',price:1299},
+  {id:'p4',type:'Digital',title:'Phone Wallpaper Pack',price:149},
+  {id:'p5',type:'Prints',title:'Captain Noodle Print',price:799},
+  {id:'p6',type:'Stickers',title:'Plant Parents Pack',price:249},
+  {id:'p7',type:'Posters',title:'Rooftop Radio Poster',price:1199},
+  {id:'p8',type:'Digital',title:'Procreate Brush Set',price:399}
+].map((p,i)=>({desc:PRODDESC,...p,seed:i+20}));
+const TICKER=['ODD FORMS','ILLUSTRATION','CHARACTER DESIGN','PRINTS','STICKERS','POSTERS','ASK ME ABOUT COMMISSIONS'];
+const WORDS=['weird','loud','happy','sticky','chaotic','shiny'];
+const SKILLS=['Character design','Posters','Sticker sets','Editorial','Packaging','Animation loops'];
+const DEFAULT_FACTS=[['Add a fun fact about yourself','Add the other side of the card here'],['Add another fun fact','Flip side goes here'],['One more fun fact','Flip side goes here']];
+const LINES=['Client: can you make it pop more?','Ctrl+Z is my love language','Just one more layer','Draw first, panic later','Why is the brush lagging today?','Coffee loaded. Tablet charged. Brain buffering.','It is not a bug, it is a texture','final_FINAL_v7_use-this-one.psd','The deadline is a suggestion (it is not)','Reference folder: 4,000 pictures of cats','Brb, redrawing the whole thing'];
+const STK=['ship it','more orange','vibes only','v2_final','no thoughts','good job','snack time','nice'];
+const ORD_STATUS=['Order received','Being prepared','Shipped','Delivered','Cancelled','Refund requested','Refunded'];
+const PAY_STATUS=['Awaiting payment','Paid','Payment failed','Refund in progress','Refunded'];
+const STATUS_HELP={
+  'Order received':'We have your order and will start on it.',
+  'Being prepared':'Your order is being made or packed.',
+  'Shipped':'Your order is on its way. Use the tracking link if there is one.',
+  'Delivered':'Your order has arrived.',
+  'Cancelled':'The order was cancelled.',
+  'Refund requested':'We received your refund request and are looking at it.',
+  'Refunded':'Your refund has been issued.',
+  'Awaiting payment':'We have not received payment yet.',
+  'Paid':'Your payment went through.',
+  'Payment failed':'The payment did not go through. You have not been charged for this attempt.',
+  'Refund in progress':'The refund has been started and is on its way back to you.'
+};
+const BIZ=[
+  ['tradeName','Business or brand name','text',1],
+  ['legalName','Owner or registered name','text',1],
+  ['address','Business address','textarea',1],
+  ['email','Contact email','email',1],
+  ['phone','Phone number (optional)','text',0],
+  ['taxId','Tax registration number, such as GSTIN (if you have one)','text',0],
+  ['country','Country whose laws apply','text',1],
+  ['grievance','Contact for complaints (name and email)','text',1],
+  ['returnDays','Days a customer has to ask for a refund (a number)','text',1],
+  ['shipInfo','Where you ship and how long it takes','textarea',1],
+  ['payment','Payment provider (once you pick one)','text',0],
+  ['refundNotes','Anything else about refunds, such as digital items or custom work','textarea',0],
+  ['instagram','Instagram link (starts with https://)','url',0],
+  ['behance','Behance link (starts with https://)','url',0],
+  ['dribbble','Dribbble link (starts with https://)','url',0]
+];
+const BIZL=Object.fromEntries(BIZ.map(b=>[b[0],b[1]]));
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>CONFIG.currency+Number(n).toLocaleString('en-IN');
+const find=(list,id)=>list.find(x=>x.id===id);
+const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+const safeUrl=u=>typeof u==='string'&&/^(\/_blob\/|https?:\/\/|data:image\/)/.test(u);
+const httpsUrl=u=>typeof u==='string'&&/^https:\/\/[^\s]+$/.test(u);
+const store=(k,fb)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?fb:v}catch(e){return fb}};
+const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* ---------- state ---------- */
+let saved={};
+const BIZ_DEFAULT={tradeName:'Odd Forms',legalName:'Odzi'};
+const mergeBiz=d=>{const o={...BIZ_DEFAULT};Object.keys(d||{}).forEach(k=>{if(String(d[k]==null?'':d[k]).trim()||!(k in BIZ_DEFAULT))o[k]=d[k]});return o};
+let biz={...BIZ_DEFAULT};
+let facts=DEFAULT_FACTS.map(x=>x.slice());
+let owner=false,acct=false,unlocked=false,ownerEmailSession='',standalone=false,siteDb=null,wallDb=null,me=null;
+let editing=false,tool=null,rendered=false,wq=Promise.resolve();
+const T=(k,d)=>{const v=saved['t:'+k];return v!=null?v:d};
+const titleOf=p=>T('pt-'+p.id,p.title);
+const priceOf=p=>{const raw=T('pp-'+p.id,'');if(raw==='')return p.price;const v=parseFloat(String(raw).replace(/[^\d.]/g,''));return isFinite(v)&&v>=0?v:p.price};
+
+/* ---------- colours ---------- */
+const THEMES={
+  Pop:{red:'#FF4D2E',yellow:'#FFD60A',blue:'#2D5BFF',pink:'#FF3D9A',mint:'#19D3A2',violet:'#7B3FF2',paper:'#FFF6E0',ink:'#15112B'},
+  Soft:{red:'#EA7058',yellow:'#F2C94C',blue:'#4F6BD6',pink:'#EE7FA8',mint:'#6FCFB0',violet:'#7C5CC8',paper:'#FBF3E4',ink:'#2B2542'},
+  Sunset:{red:'#FF5E3A',yellow:'#FFC53D',blue:'#6A4C93',pink:'#FF8FA3',mint:'#2EC4B6',violet:'#B5179E',paper:'#FFF1E6',ink:'#2B1B3D'},
+  Ocean:{red:'#FF7B54',yellow:'#FFD166',blue:'#0077B6',pink:'#FF8FAB',mint:'#06D6A0',violet:'#3A86FF',paper:'#EAF7FF',ink:'#0B1F33'},
+  Candy:{red:'#FF5D8F',yellow:'#FFE066',blue:'#3E5FF0',pink:'#FF9EC4',mint:'#7AE7C7',violet:'#B388FF',paper:'#FFF0F6',ink:'#3B1C32'},
+  Forest:{red:'#EE7A55',yellow:'#F3B700',blue:'#2E6F95',pink:'#E88EAB',mint:'#3DA35D',violet:'#6B4E9B',paper:'#F4F1DE',ink:'#1F2D1F'}
+};
+const KEYS=[['red','Red'],['yellow','Yellow'],['blue','Blue'],['pink','Pink'],['mint','Mint'],['violet','Violet'],['paper','Background'],['ink','Outlines']];
+const CN=['red','yellow','blue','pink','mint','violet'];
+const CV=CN.map(n=>`var(--${n})`);
+const PAL=[];
+const HEX=/^#[0-9a-f]{6}$/i;
+let INK='#15112B',theme={...THEMES.Pop};
+const lum=h=>{const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16&255)+.7152*f(n>>8&255)+.0722*f(n&255)};
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const onOf=(bg,ink)=>ratio(ink,bg)>=ratio('#ffffff',bg)?ink:'#ffffff';
+const cleanTheme=t=>{const o={};KEYS.forEach(([k])=>{if(t&&HEX.test(t[k]))o[k]=t[k]});return o};
+function applyTheme(t){
+  theme={...theme,...cleanTheme(t)};
+  const r=document.documentElement.style;
+  KEYS.forEach(([k])=>r.setProperty('--'+k,theme[k]));
+  CN.forEach(n=>r.setProperty('--on-'+n,onOf(theme[n],theme.ink)));
+  PAL.splice(0,PAL.length,theme.red,theme.yellow,theme.blue,theme.pink,theme.mint,theme.violet);INK=theme.ink;
+  if(rendered)refreshArt();
+}
+function drawTheme(){
+  $('#presets').innerHTML=Object.entries(THEMES).map(([n,t])=>`<button class="preset" type="button" data-preset="${n}">${n}<span class="sws">${CN.map(k=>`<i style="background:${t[k]}"></i>`).join('')}</span></button>`).join('');
+  $('#pickers').innerHTML=KEYS.map(([k,n])=>`<label class="cp">${n}<input type="color" data-cp="${k}" value="${theme[k]}"></label>`).join('');
+}
+function refreshArt(){
+  $$('.slot[data-seed]').forEach(el=>{if(!el.querySelector('img'))el.innerHTML=art(+el.dataset.seed)});
+  $$('.stk.round').forEach(el=>{if(el.dataset.seed)el.innerHTML=art(+el.dataset.seed)});
+  applySaved();renderWall();
+}
+
+/* ---------- placeholder art ---------- */
+const rng=s=>{let a=s*9301+49297;return()=>{a=(a*9301+49297)%233280;return a/233280}};
+function art(seed){
+  const r=rng(seed*7+1),P=()=>PAL[Math.floor(r()*PAL.length)];
+  const bg=P();let body=P();while(body===bg)body=P();let acc=P();while(acc===bg||acc===body)acc=P();
+  let s=`<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="400" height="400" fill="${bg}"/>`;
+  for(let i=0;i<6;i++)s+=`<circle cx="${r()*400|0}" cy="${r()*400|0}" r="${14+r()*38|0}" fill="${acc}" opacity=".6"/>`;
+  const y0=40+r()*70|0;
+  s+=`<path d="M-10 ${y0} q40 -40 80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
+  const extra=Math.floor(r()*4);
+  if(extra===0)s+=`<path d="M120 150 L100 70 L165 125 Z M280 150 L300 70 L235 125 Z" fill="${acc}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`;
+  if(extra===1)s+=`<circle cx="120" cy="130" r="38" fill="${body}" stroke="${INK}" stroke-width="7"/><circle cx="280" cy="130" r="38" fill="${body}" stroke="${INK}" stroke-width="7"/>`;
+  if(extra===2)s+=`<path d="M200 135 L200 70" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><circle cx="200" cy="62" r="18" fill="${acc}" stroke="${INK}" stroke-width="7"/>`;
+  if(extra===3)s+=`<path d="M200 135 q-50 -60 -80 -50 q10 50 80 50 q70 0 80 -50 q-30 -10 -80 50" fill="${acc}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`;
+  const kind=Math.floor(r()*3);
+  if(kind===0)s+=`<ellipse cx="200" cy="235" rx="125" ry="108" fill="${body}" stroke="${INK}" stroke-width="8"/>`;
+  else if(kind===1)s+=`<rect x="80" y="130" width="240" height="215" rx="80" fill="${body}" stroke="${INK}" stroke-width="8"/>`;
+  else s+=`<path d="M200 125 C300 120 335 200 320 270 C305 345 230 350 190 345 C110 340 70 290 82 220 C92 160 130 128 200 125Z" fill="${body}" stroke="${INK}" stroke-width="8"/>`;
+  const eyes=1+Math.floor(r()*3);
+  const ex=eyes===1?[200]:eyes===2?[155,245]:[130,200,270];
+  const er=eyes===3?24:30;
+  ex.forEach((x,i)=>{const y=215+(eyes===3&&i===1?-18:0);s+=`<g><circle cx="${x}" cy="${y}" r="${er}" fill="#fff" stroke="${INK}" stroke-width="6"/><circle class="pupil" cx="${x}" cy="${y}" r="${er*.42}" fill="${INK}"/></g>`});
+  s+=`<circle cx="${ex[0]-34}" cy="272" r="13" fill="${PAL[3]}" opacity=".7"/><circle cx="${ex[ex.length-1]+34}" cy="272" r="13" fill="${PAL[3]}" opacity=".7"/>`;
+  const m=Math.floor(r()*4);
+  if(m===0)s+=`<path d="M165 285 q35 40 70 0" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>`;
+  if(m===1)s+=`<ellipse cx="200" cy="300" rx="24" ry="20" fill="${INK}"/><ellipse cx="200" cy="308" rx="12" ry="8" fill="${PAL[0]}"/>`;
+  if(m===2)s+=`<path d="M160 295 l16 -14 l16 14 l16 -14 l16 14 l16 -14" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(m===3)s+=`<path d="M170 288 q30 22 60 0 Z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M190 298 q10 24 22 0" fill="${PAL[3]}" stroke="${INK}" stroke-width="5"/>`;
+  return s+'</svg>';
+}
+const slot=(key,seed,cls='',alt='')=>`<div class="slot ${cls}" data-slot="${key}" data-seed="${seed}" data-alt="${esc(alt)}">${art(seed)}</div>`;
+
+/* ---------- storage ---------- */
+let dbp=null;
+const idb=()=>dbp||(dbp=new Promise((res,rej)=>{try{const q=indexedDB.open('dpop',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}}));
+const idbPut=async(k,v)=>{try{const d=await idb();d.transaction('s','readwrite').objectStore('s').put(v,k)}catch(e){toast('Could not save edit locally.')}};
+const idbAll=async()=>{try{const d=await idb();return await new Promise(res=>{const out={},q=d.transaction('s').objectStore('s').openCursor();q.onsuccess=()=>{const c=q.result;if(c){out[c.key]=c.value;c.continue()}else res(out)};q.onerror=()=>res({})})}catch(e){return{}}};
+const idbClear=async()=>{try{const d=await idb();await new Promise(res=>{const q=d.transaction('s','readwrite').objectStore('s').clear();q.onsuccess=res;q.onerror=res})}catch(e){}};
+async function patch(path,obj){
+  const ref=siteDb.doc(path);
+  try{await ref.update(obj)}catch(e){const s=await ref.get();if(!s.exists)await ref.set(obj);else throw e}
+}
+function contentPatch(k,v){
+  const m=/^([itea]):(.+)$/.exec(k);
+  if(m)return {[{i:'imgs',t:'text',e:'eyes',a:'alt'}[m[1]]]:{[m[2]]:v}};
+  return {[k]:v};
+}
+function persist(k,v){
+  if(!owner)return;
+  saved[k]=v;
+  if(siteDb)wq=wq.then(()=>patch('site/content',contentPatch(k,v))).catch(()=>toast('Could not save that change.'));
+  else if(standalone)idbPut(k,v);
+}
+function persistBiz(obj){
+  if(!owner)return;
+  biz=obj;
+  if(siteDb)wq=wq.then(()=>siteDb.doc('site/business').set(obj)).catch(()=>toast('Could not save your business details.'));
+  else if(standalone)idbPut('biz',obj);
+}
+function ingest(d){
+  saved={};
+  const pre={imgs:'i',text:'t',eyes:'e',alt:'a'};
+  Object.keys(pre).forEach(sec=>{const o=d[sec];if(o&&typeof o==='object')Object.keys(o).forEach(k=>{saved[pre[sec]+':'+k]=o[k]})});
+  if(Array.isArray(d.facts))saved.facts=d.facts;
+  if(d.theme&&typeof d.theme==='object')saved.theme=d.theme;
+  if(Array.isArray(d.stickers))saved.stickers=d.stickers;
+  applyAllSaved();
+}
+function applyAllSaved(){
+  if(saved.theme)applyTheme(saved.theme);
+  const f=Array.isArray(saved.facts)?saved.facts.filter(x=>Array.isArray(x)).map(x=>[String(x[0]||''),String(x[1]||'')]):[];
+  facts=f.length?f:DEFAULT_FACTS.map(x=>x.slice());
+  if(!(editing&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#facts')))renderFacts();
+  applySaved();fillItems();drawCart();labelAdds();
+  if(Array.isArray(saved.stickers)&&saved.stickers.length)restoreBoard(saved.stickers);
+}
+function paintEyes(el){
+  $$('.eyes',el).forEach(n=>n.remove());
+  const raw=saved['e:'+el.dataset.slot];
+  const list=(Array.isArray(raw)?raw:[]).filter(p=>p&&isFinite(p.x)&&isFinite(p.y)&&isFinite(p.s)&&isFinite(p.g));
+  if(!list.length)return;
+  const w=document.createElement('div');w.className='eyes';w.setAttribute('aria-hidden','true');
+  w.innerHTML=list.map((p,i)=>[-1,1].map(sd=>`<span class="ge" data-i="${i}" style="left:${(+p.x+sd*(+p.g)/2).toFixed(2)}%;top:${(+p.y).toFixed(2)}%;width:${(+p.s).toFixed(2)}%"><i class="pp"></i></span>`).join('')).join('');
+  el.appendChild(w);
+}
+function applySaved(root=document){
+  $$('.slot[data-slot]',root).forEach(el=>{
+    const k=el.dataset.slot,u=saved['i:'+k],alt=saved['a:'+k]!=null?saved['a:'+k]:(el.dataset.alt||'');
+    const cur=el.firstElementChild;
+    if(u&&safeUrl(u)){
+      if(!(cur&&cur.tagName==='IMG'&&cur.getAttribute('src')===u))el.innerHTML=`<img src="${esc(u)}" alt="">`;
+      el.firstElementChild.alt=alt;el.removeAttribute('role');el.removeAttribute('aria-label');
+    }else{
+      if(cur&&cur.tagName==='IMG')el.innerHTML=el.dataset.seed?art(+el.dataset.seed):'';
+      if(alt){el.setAttribute('role','img');el.setAttribute('aria-label',alt)}else{el.removeAttribute('role');el.removeAttribute('aria-label')}
+    }
+    paintEyes(el);
+  });
+  $$('[data-edit]',root).forEach(el=>{
+    if(el===document.activeElement)return;
+    const t=saved['t:'+el.dataset.edit];
+    if(t!=null&&el.textContent!==String(t))el.textContent=String(t);
+  });
+}
+
+let tt=0;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3200)}
+
+/* ---------- lists ---------- */
+const flyIdx=()=>`--tx:${(Math.random()*200-100)|0}px;--tr:${(Math.random()*50-25)|0}deg`;
+const workCard=w=>`<div class="card work" role="button" tabindex="0" data-open="${w.id}" data-cat="${w.cat}">${slot(w.id,w.seed,'',w.title+', '+w.cat+' illustration')}<div class="meta"><span class="tag">${w.cat}</span><h3 data-edit="wt-${w.id}">${esc(w.title)}</h3><p class="edonly" data-edit="wd-${w.id}">${esc(w.desc)}</p></div></div>`;
+const prodCard=(p,i)=>`<div class="card prod" data-cat="${p.type}" style="--i:${i};${flyIdx()}">${slot(p.id,p.seed,'',p.title)}<div class="meta"><span class="tag">${p.type}</span><h3 data-edit="pt-${p.id}">${esc(p.title)}</h3><p data-edit="pd-${p.id}">${esc(p.desc)}</p><div class="buy"><b class="price" data-edit="pp-${p.id}">${money(p.price)}</b><button class="btn sm red" type="button" data-add="${p.id}" aria-label="Add ${esc(p.title)} to cart">Add to cart</button></div></div></div>`;
+function chips(host,cats,group){
+  host.innerHTML=['All',...cats].map((c,i)=>`<button class="chip" type="button" data-filter="${c}" data-group="${group}" aria-pressed="${i===0}">${c}</button>`).join('');
+}
+const uniq=a=>[...new Set(a)];
+function renderFacts(){
+  $('#facts').innerHTML=facts.map((f,i)=>{const n=CN[[3,1,2,4][i%4]];return `<div class="card fact" data-i="${i}" style="--c:var(--${n});--t:var(--on-${n})"><div class="flip" role="button" tabindex="0" data-flip><b class="ff">${esc(f[0])}</b><b class="fb" hidden>${esc(f[1])}</b><span class="hint">TAP TO FLIP</span></div><button class="btn sm rm" type="button" data-rmfact="${i}">Remove this fact</button></div>`}).join('');
+  markEditable();
+}
+function saveFacts(){
+  if(!owner)return;
+  facts=$$('#facts .fact').map(c=>[$('.ff',c).textContent.trim(),$('.fb',c).textContent.trim()]);
+  persist('facts',facts);
+}
+function fillItems(){
+  const sel=$('#pItem'),cur=sel.value;
+  sel.innerHTML=SHOP.map(p=>`<option>${esc(titleOf(p))}</option>`).join('')+'<option>Something else</option>';
+  if(cur)sel.value=cur;
+}
+function labelAdds(){$$('[data-add]').forEach(b=>{const p=find(SHOP,b.dataset.add);if(p)b.setAttribute('aria-label','Add '+titleOf(p)+' to cart')})}
+function render(){
+  $('#nav').innerHTML=PAGES.map(p=>`<li><a href="#${p.id}" data-nav="${p.id}">${p.label}</a></li>`).join('');
+  $$('.tick').forEach(el=>{el.innerHTML=[...TICKER,...TICKER].map(t=>`<span>${t}</span><span>*</span>`).join('').repeat(2)});
+  $('#homeWork').innerHTML=WORK.slice(0,4).map(workCard).join('');
+  $('#homeShop').innerHTML=SHOP.slice(0,4).map(prodCard).join('');
+  chips($('#workChips'),uniq(WORK.map(w=>w.cat)),'work');
+  $('#workGrid').innerHTML=WORK.map(workCard).join('');
+  chips($('#shopChips'),uniq(SHOP.map(p=>p.type)),'shop');
+  $('#shopGrid').innerHTML=SHOP.map(prodCard).join('');
+  $('#skills').innerHTML=SKILLS.map((s,i)=>`<span class="pill" data-edit="sk-${i}" style="--c:${CV[i%6]};--pc:var(--on-${CN[i%6]})">${s}</span>`).join('');
+  renderFacts();fillItems();
+  $$('.slot[data-seed]:empty').forEach(el=>el.innerHTML=art(+el.dataset.seed));
+  buildBoard();drawStars();renderWall();renderLegal();
+  rendered=true;
+  applySaved();markEditable();
+}
+
+/* ---------- business details and legal pages ---------- */
+const bv=k=>{const v=String(biz[k]||'').trim();return v?esc(v).replace(/\n/g,'<br>'):`<mark class="todo">[add: ${esc(BIZL[k])}]</mark>`};
+const missing=()=>BIZ.filter(b=>b[3]&&!String(biz[b[0]]||'').trim());
+const updated=()=>biz.ts?new Date(biz.ts).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):'not set yet';
+const draftBar=()=>owner?`<div class="draftbar">Owner note: this page is a starting template written for how this site works today. ${missing().length?`<b>${missing().length} business detail${missing().length>1?'s are':' is'} still missing</b> (yellow marks below). `:''}Fill in Business details, update the text if your business works differently, and have it checked by a legal professional before you rely on it.</div>`:'';
+function privacyHtml(){return `${draftBar()}
+<p class="hint">Last updated: ${updated()}</p>
+<h2>Who we are</h2>
+<p>${bv('tradeName')}, run by ${bv('legalName')}. Address: ${bv('address')}. Email: ${bv('email')}.</p>
+<h2>What this site collects</h2>
+<ul>
+<li><b>Wall notes.</b> Notes pinned on this device are stored in your browser if you allow optional storage.</li>
+<li><b>Your cart.</b> Saved in your own browser so it is still there when you return.</li>
+<li><b>Order code lookups.</b> The code you type is used to find the status of that order.</li>
+<li><b>Emails you send us.</b> We keep them as long as we need to answer you and keep order records.</li>
+</ul>
+<p>This site does not add advertising or analytics trackers of its own, and it does not ask for payment details. Payments, when they open, are handled by ${bv('payment')}.</p>
+<h2>Your choices and rights</h2>
+<p>You can email ${bv('email')} to ask what we hold about you, to correct it, or to delete it. You can use the cookie settings link in the footer to change your storage choice at any time. Your rights depend on the laws of ${bv('country')}.</p>
+<h2>Questions and complaints</h2>
+<p>Contact: ${bv('grievance')}.</p>`}
+function termsHtml(){return `${draftBar()}
+<p class="hint">Last updated: ${updated()}</p>
+<h2>About these terms</h2>
+<p>This site belongs to ${bv('tradeName')}, run by ${bv('legalName')} (${bv('address')}). By using it you agree to these terms.</p>
+<h2>Orders and prices</h2>
+<p>${CONFIG.checkoutUrl?'Orders are paid through a payment link.':'Orders cannot be paid for on this site yet. The cart is a preview.'} Prices are shown in ${esc(CONFIG.currency)} and may change.</p>
+<h2>Shipping</h2>
+<p>${bv('shipInfo')}</p>
+<h2>Refunds and returns</h2>
+<p>See the <a href="#refunds">Refunds and Returns</a> page.</p>
+<h2>Artwork and copyright</h2>
+<p>All artwork and text on this site belong to ${bv('legalName')} unless stated otherwise.</p>
+<h2>Governing law</h2>
+<p>These terms follow the laws of ${bv('country')}.</p>
+<h2>Contact</h2>
+<p>${bv('email')}${biz.phone?' · '+esc(biz.phone):''}. Complaints: ${bv('grievance')}.</p>`}
+function cookiesHtml(){return `${draftBar()}
+<p class="hint">Last updated: ${updated()}</p>
+<h2>What is stored on your device</h2>
+<ul>
+<li><b>Your cart</b> (essential). Remembers what you added to the cart.</li>
+<li><b>Your storage choice</b> (essential). Remembers the choice you made in the storage banner.</li>
+<li><b>Notes pinned on this device</b> (optional). Only saved if you choose "Accept optional storage".</li>
+</ul>
+<h2>Third parties</h2>
+<p>Fonts load from Google Fonts. Your browser contacts Google to get them, so Google can see your IP address.</p>`}
+function refundsHtml(){return `${draftBar()}
+<p class="hint">Last updated: ${updated()}</p>
+<h2>Asking for a refund</h2>
+<p>Email ${bv('email')} within ${bv('returnDays')} days of receiving your order. Tell us your order code and what went wrong.</p>
+<h2>Digital items and custom work</h2>
+<p>${biz.refundNotes?bv('refundNotes'):'<mark class="todo">[add: Anything else about refunds, such as digital items or custom work]</mark>'}</p>
+<h2>Questions and complaints</h2>
+<p>${bv('grievance')}</p>`}
+function renderLegal(){
+  $('#pg-privacy').innerHTML=privacyHtml();
+  $('#pg-terms').innerHTML=termsHtml();
+  $('#pg-cookies').innerHTML=cookiesHtml();
+  $('#pg-refunds').innerHTML=refundsHtml();
+  const em=String(biz.email||'').trim();
+  $('#mail').textContent=em||'Add your email in Business details';
+  $('#ordMail').innerHTML=bv('email');
+  $('#bizBlock').innerHTML=`<div class="meta" style="border:0"><span class="tag">Business details</span><h3>${bv('tradeName')}</h3><p>${bv('legalName')}</p><p>${bv('address')}</p><p>${bv('email')}</p>${biz.phone?`<p>${esc(biz.phone)}</p>`:''}${biz.taxId?`<p>Tax registration: ${esc(biz.taxId)}</p>`:''}</div>`;
+  const socs=[['instagram','Instagram'],['behance','Behance'],['dribbble','Dribbble']].filter(s=>httpsUrl(biz[s[0]]));
+  $('#soc').innerHTML=socs.map(s=>`<a class="btn" href="${esc(biz[s[0]])}" target="_blank" rel="noopener noreferrer">${s[1]}</a>`).join('');
+  $('#ftrLine').textContent=biz.tradeName?'· '+biz.tradeName+(biz.legalName?' ('+biz.legalName+')':''):'';
+  $('#ordHelp').innerHTML='<h3>Order status</h3><ul>'+ORD_STATUS.map(s=>`<li><b>${s}.</b> ${STATUS_HELP[s]}</li>`).join('')+'</ul><h3>Payment status</h3><ul>'+PAY_STATUS.map(s=>`<li><b>${s}.</b> ${STATUS_HELP[s]}</li>`).join('')+'</ul>';
+  $('#payStatus').innerHTML=CONFIG.checkoutUrl?'<h2>Payments</h2><p>Checkout is open. After you pay, you will get an order code by email.</p>':'<h2>Payments</h2><p><span class="pbadge">Not open yet</span></p><p>You cannot place or pay for an order on this site yet. If you already have an order code, use the box below.</p>';
+  $$('[data-owner].draftbar').forEach(x=>x.hidden=!owner);
+}
+function openBiz(){
+  if(!owner)return;
+  $('#bizFields').innerHTML=BIZ.map(([k,l,type,req])=>`<label class="fld">${esc(l)}${req?' *':''}${type==='textarea'?`<textarea data-biz="${k}" maxlength="400">${esc(biz[k]||'')}</textarea>`:`<input data-biz="${k}" type="${type}" maxlength="200" value="${esc(biz[k]||'')}" autocomplete="off">`}</label>`).join('');
+  $('#bizLb').hidden=false;
+}
+function saveBiz(){
+  if(!owner)return;
+  const o={};
+  $$('[data-biz]').forEach(el=>{let v=el.value.trim();if(el.type==='url'&&v&&!httpsUrl(v)){v=''}o[el.dataset.biz]=v});
+  o.ts=Date.now();
+  persistBiz(mergeBiz(o));renderLegal();closeLb();toast('Business details saved');
+}
+
+/* ---------- consent ---------- */
+let consent=store('dp-consent',null);
+let local=consent==='all'?store('dp-wall',[]):[];
+function drawConsent(){$('#consent').hidden=consent!==null}
+function setConsent(v){
+  consent=v;keep('dp-consent',v);
+  if(v!=='all'){try{localStorage.removeItem('dp-wall')}catch(e){}}else if(local.length)keep('dp-wall',local);
+  drawConsent();toast(v==='all'?'Optional storage is on.':'Essential storage only.');
+}
+
+/* ---------- router ---------- */
+function route(){
+  let id=(location.hash||'#home').slice(1),toContact=false;
+  if(id==='contact'){id='about';toContact=true}
+  if(!$(`.page[data-page="${id}"]`))id='home';
+  $$('.page').forEach(s=>s.hidden=s.dataset.page!==id);
+  $$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===id));
+  $('#nav').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');
+  scrollTo(0,0);
+  if(toContact)setTimeout(()=>{const c=$('#contactSec');if(c)c.scrollIntoView({behavior:RM?'auto':'smooth'})},60);
+}
+addEventListener('hashchange',route);
+
+/* ---------- cart and panels ---------- */
+let cart=store('dp-cart',{});
+const cartCount=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+function drawCart(){
+  const ids=Object.keys(cart).filter(id=>find(SHOP,id));
+  const n=cartCount();
+  $('#count').textContent=n;
+  $('#cartBtn').setAttribute('aria-label','Open cart, '+n+' item'+(n===1?'':'s'));
+  $('#items').innerHTML=ids.length?ids.map(id=>{const p=find(SHOP,id);return `<div class="item">${slot(p.id,p.seed,'',titleOf(p))}<div><b>${esc(titleOf(p))}</b><span class="hint">${money(priceOf(p))}</span></div><div class="qty"><button type="button" data-dec="${id}" aria-label="One fewer ${esc(titleOf(p))}">-</button>${cart[id]}<button type="button" data-inc="${id}" aria-label="One more ${esc(titleOf(p))}">+</button></div></div>`}).join(''):`<div class="empty"><h3>Nothing here yet</h3><p style="margin-top:8px">Go find something shiny in the shop.</p></div>`;
+  const tot=ids.reduce((a,id)=>a+priceOf(find(SHOP,id))*cart[id],0);
+  $('#total').textContent=money(tot);
+  $('#checkout').innerHTML=!ids.length?'':CONFIG.checkoutUrl?`<a class="btn red" style="width:100%;justify-content:center" href="${esc(CONFIG.checkoutUrl)}" target="_blank" rel="noopener noreferrer">Go to checkout</a>`:`<button class="btn red" style="width:100%;justify-content:center" type="button" id="noPay">Checkout opens soon</button>`;
+  applySaved($('#items'));
+  keep('dp-cart',cart);
+}
+function showPanel(name){
+  if(name==='themeD'&&!owner)return;
+  ['cart','themeD'].forEach(id=>{const o=id===name;$('#'+id).classList.toggle('open',o);$('#'+id).setAttribute('aria-hidden',String(!o))});
+  $('#scrim').classList.toggle('open',!!name);
+  if(name==='cart')drawCart();
+  if(name==='themeD')drawTheme();
+}
+function flyToCart(btn){
+  if(RM)return;
+  const src=btn.closest('.card').querySelector('.slot'),to=$('#cartBtn').getBoundingClientRect(),from=src.getBoundingClientRect();
+  const c=document.createElement('div');c.className='fly';c.innerHTML=src.innerHTML;c.setAttribute('aria-hidden','true');
+  c.style.left=(from.left+from.width/2-45)+'px';c.style.top=(from.top+from.height/2-45)+'px';
+  document.body.appendChild(c);
+  const dx=to.left+to.width/2-(from.left+from.width/2),dy=to.top+to.height/2-(from.top+from.height/2);
+  const a=c.animate([
+    {transform:'translate(0,0) rotate(0) scale(1)',opacity:1},
+    {transform:`translate(${dx*.45}px,${Math.min(dy,0)-170}px) rotate(200deg) scale(1.05)`,opacity:1,offset:.45},
+    {transform:`translate(${dx}px,${dy}px) rotate(420deg) scale(.15)`,opacity:.85}
+  ],{duration:850,easing:'cubic-bezier(.4,.1,.3,1)'});
+  a.onfinish=()=>{c.remove();const cb=$('#cartBtn');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')};
+}
+
+/* ---------- lightbox ---------- */
+function openLb(id){
+  const w=find(WORK,id);if(!w)return;
+  const lb=$('#lb'),title=T('wt-'+w.id,w.title),desc=T('wd-'+w.id,w.desc);
+  lb.innerHTML=`<div class="box" role="dialog" aria-label="${esc(title)}">${slot(w.id,w.seed,'',title+', '+w.cat+' illustration')}<div class="info"><button class="btn sm x" type="button" data-close aria-label="Close this picture">Close</button><span class="tag">${w.cat}</span><h2>${esc(title)}</h2><p>${esc(desc)}</p><a class="btn pink" href="#shop" data-close>See the shop</a></div></div>`;
+  lb.hidden=false;applySaved(lb);
+}
+const closeLb=()=>$$('.lb').forEach(x=>x.hidden=true);
+
+/* ---------- owner editing ---------- */
+function showOwner(){
+  owner=acct&&unlocked;
+  $$('[data-owner]').forEach(el=>{el.hidden=!owner});
+  const bt='Owner'+(ownerEmailSession?': '+ownerEmailSession:'');
+  $('#ownerBadge').textContent=bt;$('#ownerBadge2').textContent=bt;
+  if(!owner&&editing)setEditing(false);
+  renderLegal();renderWall();
+}
+function markEditable(){
+  $$('[data-edit],.ff,.fb').forEach(el=>{if(editing&&owner)el.contentEditable='true';else el.removeAttribute('contenteditable')});
+}
+const HINTS={
+  null:'Edit site: click a picture to swap it (or drop a file on it). Click any highlighted text to edit. Drag stickers on the Fun Wall and click "Save sticker layout".',
+  eye:'Eye tool: click a picture where the eyes should go. Click existing eyes to remove them.',
+  alt:'Picture descriptions: click a picture to write what it shows, for people who cannot see it.'
+};
+function setTool(name){
+  tool=name;
+  document.body.classList.toggle('eyetool',name==='eye'||name==='alt');
+  document.body.classList.toggle('alttool',name==='alt');
+  $('#eyeBtn').setAttribute('aria-pressed',String(name==='eye'));$('#eyeBtn').textContent=name==='eye'?'Eye tool: on':'Eye tool: off';
+  $('#altBtn').setAttribute('aria-pressed',String(name==='alt'));$('#altBtn').textContent=name==='alt'?'Picture descriptions: on':'Picture descriptions: off';
+  $('#eyeCtl').hidden=name!=='eye';
+  $('#ehint').textContent=HINTS[name];
+}
+function setEditing(on){
+  if(on&&!owner)return;
+  editing=on;document.body.classList.toggle('editing',on);
+  setTool(null);
+  $('#ebar').hidden=!on;$('#editBtn').setAttribute('aria-pressed',String(on));
+  markEditable();
+}
+function eyeClick(e,sl,t){
+  if(!owner)return;
+  const key=sl.dataset.slot,raw=saved['e:'+key],list=(Array.isArray(raw)?raw:[]).slice(),ge=t.closest('.ge');
+  if(ge){list.splice(+ge.dataset.i,1);toast('Eyes removed')}
+  else{const r=sl.getBoundingClientRect();list.push({x:+((e.clientX-r.left)/r.width*100).toFixed(2),y:+((e.clientY-r.top)/r.height*100).toFixed(2),s:+$('#eyeS').value,g:+$('#eyeG').value})}
+  persist('e:'+key,list);
+  $$(`.slot[data-slot="${key}"]`).forEach(paintEyes);
+}
+function pickFor(el){
+  if(!owner)return;
+  const key=el.dataset.slot,inp=document.createElement('input');
+  inp.type='file';inp.accept='image/*';
+  inp.onchange=()=>inp.files[0]&&takeFile(key,inp.files[0]);
+  inp.click();
+}
+async function takeFile(key,f){
+  if(!owner)return;
+  if(!f.type.startsWith('image/'))return toast('Please choose an image or a GIF.');
+  if(f.size>9e6)return toast('That file is over 9 MB. Try a smaller one.');
+  try{
+    const url=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(f)});
+    persist('i:'+key,url);applySaved();toast('Saved. Now describe the picture.');openAlt(key);
+  }catch(e){toast('Could not read that picture. Try a smaller file.')}
+}
+let altKey='';
+function openAlt(key){
+  if(!owner)return;
+  altKey=key;
+  const sl=$(`.slot[data-slot="${key}"]`);
+  $('#altIn').value=saved['a:'+key]!=null?saved['a:'+key]:(sl&&sl.dataset.alt||'');
+  $('#altLb').hidden=false;setTimeout(()=>$('#altIn').focus(),50);
+}
+function saveAlt(){
+  if(!owner)return;
+  const v=$('#altIn').value.trim().slice(0,140);
+  persist('a:'+altKey,v);applySaved();closeLb();toast('Description saved');
+}
+document.addEventListener('dragover',e=>{if(editing&&owner&&e.target.closest('.slot'))e.preventDefault()});
+document.addEventListener('drop',e=>{const s=editing&&owner&&e.target.closest('.slot');if(s){e.preventDefault();const f=e.dataTransfer.files[0];f&&takeFile(s.dataset.slot,f)}});
+document.addEventListener('paste',e=>{
+  if(!editing||!owner||!e.target.closest||!e.target.closest('[contenteditable="true"]'))return;
+  e.preventDefault();
+  const t=(e.clipboardData||window.clipboardData).getData('text/plain');
+  document.execCommand('insertText',false,t);
+});
+document.addEventListener('focusout',e=>{
+  if(!editing||!owner||!e.target.closest)return;
+  const fc=e.target.closest('.fact');if(fc)saveFacts();
+  const el=e.target.closest('[data-edit]');
+  if(el){
+    const k=el.dataset.edit,t=el.textContent;
+    persist('t:'+k,t);
+    $$(`[data-edit="${k}"]`).forEach(o=>{if(o!==el)o.textContent=t});
+    if(k.startsWith('pt-')||k.startsWith('pp-')){fillItems();drawCart();labelAdds()}
+  }
+});
+
+/* ---------- orders ---------- */
+let orders=[],delArm='';
+const newCode=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(8);crypto.getRandomValues(b);return 'DP-'+[...b].map(x=>a[x%a.length]).join('')};
+function drawOrders(){
+  $('#oList').innerHTML=orders.length?'<h3>Saved orders</h3>'+orders.map(o=>`<div class="item2"><div><b>${esc(o.code)}</b><br><span class="hint">${esc(o.status)} · ${esc(o.payment)}</span></div><div class="cta" style="margin:0"><button class="btn sm" type="button" data-editord="${esc(o.code)}">Edit</button><button class="btn sm" type="button" data-delord="${esc(o.code)}">Delete</button></div></div>`).join(''):'<p class="fnote">No orders saved yet.</p>';
+}
+function openOrd(){
+  if(!owner)return;
+  orders=store('dp-orders',[]);
+  $('#oStatus').innerHTML=ORD_STATUS.map(s=>`<option>${s}</option>`).join('');
+  $('#oPay').innerHTML=PAY_STATUS.map(s=>`<option>${s}</option>`).join('');
+  $('#oCode').value=newCode();$('#oTrack').value='';$('#oNote').value='';
+  drawOrders();$('#ordLb').hidden=false;
+}
+function saveOrder(){
+  if(!owner)return;
+  const code=$('#oCode').value.trim().toUpperCase();
+  if(!/^[A-Z0-9-]{4,24}$/.test(code))return toast('Use 4 to 24 letters, numbers or dashes for the code.');
+  const track=$('#oTrack').value.trim();
+  if(track&&!httpsUrl(track))return toast('The tracking link must start with https://');
+  const rec={code,status:$('#oStatus').value,payment:$('#oPay').value,tracking:track,note:$('#oNote').value.trim().slice(0,140),ts:Date.now()};
+  orders=orders.filter(x=>x.code!==code);orders.unshift(rec);
+  keep('dp-orders',orders);drawOrders();
+  toast('Order '+code+' saved');$('#oCode').value=newCode();$('#oTrack').value='';$('#oNote').value='';
+}
+function lookup(){
+  const out=$('#ordResult'),code=$('#ordCode').value.trim().toUpperCase();
+  if(!/^[A-Z0-9-]{4,24}$/.test(code)){out.innerHTML='<div class="ostat"><p>Enter the order code from your email. It looks like DP-7K3Q9X2M.</p></div>';return}
+  const all=store('dp-orders',[]);
+  const d=all.find(x=>x.code===code);
+  if(!d){out.innerHTML='<div class="ostat"><h3>No order found</h3><p>Check the code and try again. Codes are sent after an order is confirmed.</p></div>';return}
+  out.innerHTML=`<div class="ostat"><h3>Order ${esc(code)}</h3><p>Order status: <span class="pbadge">${esc(d.status)}</span></p><p>Payment status: <span class="pbadge">${esc(d.payment)}</span></p>${d.note?`<p>${esc(d.note)}</p>`:''}${httpsUrl(d.tracking)?`<p><a class="btn sm mint" href="${esc(d.tracking)}" target="_blank" rel="noopener noreferrer">Open tracking link</a></p>`:'<p>No tracking link yet.</p>'}<p class="hint">Updated ${d.ts?new Date(d.ts).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):''}</p></div>`;
+}
+
+/* ---------- sticker board ---------- */
+let stkN=0;
+function makeStickerEl(spec){
+  const el=document.createElement('div');
+  const round=!!spec.round;
+  el.className='stk'+(round?' round':'');
+  if(round){
+    const seed=spec.seed||60;
+    el.dataset.seed=seed;el.dataset.round='1';
+    el.innerHTML=art(seed);
+  }else{
+    const txt=spec.text||STK[0];
+    const colIdx=spec.colIdx!=null?spec.colIdx:0;
+    el.textContent=txt;el.dataset.text=txt;el.dataset.colIdx=String(colIdx);
+    el.style.setProperty('--c',CV[colIdx%6]);
+    el.style.color='var(--on-'+CN[colIdx%6]+')';
+  }
+  el.style.left=spec.left||'12%';
+  el.style.top=spec.top||'12%';
+  el.style.transform=spec.rot||'rotate(0deg)';
+  return el;
+}
+function addSticker(customSpec){
+  const b=$('#board');
+  if(customSpec){b.appendChild(makeStickerEl(customSpec));return;}
+  const n=stkN++,round=n%3===2;
+  const spec=round
+    ?{round:true,seed:60+n,left:(8+Math.random()*60)+'%',top:(8+Math.random()*65)+'%',rot:`rotate(${(Math.random()*16-8).toFixed(1)}deg)`}
+    :{round:false,text:STK[n%STK.length],colIdx:n%6,left:(8+Math.random()*60)+'%',top:(8+Math.random()*65)+'%',rot:`rotate(${(Math.random()*16-8).toFixed(1)}deg)`};
+  b.appendChild(makeStickerEl(spec));
+}
+function buildBoard(){
+  $('#board').innerHTML='';stkN=0;
+  for(let i=0;i<8;i++)addSticker();
+}
+function restoreBoard(list){
+  $('#board').innerHTML='';stkN=0;
+  list.forEach(s=>{stkN++;addSticker(s)});
+}
+function saveBoardLayout(){
+  if(!owner)return;
+  const b=$('#board'),bw=b.clientWidth||1,bh=b.clientHeight||1;
+  const list=$$('.stk',b).map(el=>{
+    const leftPct=((el.offsetLeft/bw)*100).toFixed(1)+'%';
+    const topPct=((el.offsetTop/bh)*100).toFixed(1)+'%';
+    if(el.dataset.round==='1')return{round:true,seed:+el.dataset.seed||60,left:leftPct,top:topPct,rot:el.style.transform||'rotate(0deg)'};
+    return{round:false,text:el.dataset.text||el.textContent,colIdx:+(el.dataset.colIdx||0),left:leftPct,top:topPct,rot:el.style.transform||'rotate(0deg)'};
+  });
+  persist('stickers',list);
+  toast('Sticker layout saved');
+}
+
+document.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('.stk,.fl');if(!el||(editing&&el.classList.contains('fl')))return;
+  if(el.classList.contains('fl')&&!owner&&editing)return;
+  e.preventDefault();el.setPointerCapture(e.pointerId);
+  const b=el.parentElement.getBoundingClientRect(),r=el.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top;
+  el.classList.add('drag');el.parentElement.appendChild(el);
+  const mv=ev=>{el.style.left=Math.max(0,Math.min(b.width-r.width,ev.clientX-b.left-ox))+'px';el.style.top=Math.max(0,Math.min(b.height-r.height,ev.clientY-b.top-oy))+'px'};
+  const up=()=>{el.classList.remove('drag');el.removeEventListener('pointermove',mv)};
+  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up,{once:true});el.addEventListener('pointercancel',up,{once:true});
+});
+
+/* ---------- eyes that follow you ---------- */
+let mx=innerWidth/2,my=innerHeight/2,pq=0;
+const aim=e=>{mx=e.clientX;my=e.clientY;if(!pq&&!RM)pq=requestAnimationFrame(look)};
+addEventListener('pointermove',aim);addEventListener('pointerdown',aim);
+function look(){
+  pq=0;
+  const hh=$('.page[data-page="home"]:not([hidden]) .hero');
+  if(hh){const nx=mx/innerWidth-.5,ny=my/innerHeight-.5;$$('[data-d]',hh).forEach(el=>{const d=+el.dataset.d;el.style.setProperty('--px',(nx*d*-26).toFixed(1)+'px');el.style.setProperty('--py',(ny*d*-26).toFixed(1)+'px')})}
+  $$('.page:not([hidden]) .pupil,.lb:not([hidden]) .pupil').forEach(p=>{
+    const w=p.previousElementSibling.getBoundingClientRect();
+    if(w.bottom<0||w.top>innerHeight||!w.width)return;
+    const c0=w.left+w.width/2,c1=w.top+w.height/2,a=Math.atan2(my-c1,mx-c0),d=Math.min(1,Math.hypot(mx-c0,my-c1)/160),m=9*d;
+    p.style.transform=`translate(${Math.cos(a)*m}px,${Math.sin(a)*m}px)`;
+  });
+  $$('.page:not([hidden]) .pp,.lb:not([hidden]) .pp').forEach(p=>{
+    const w=p.parentElement.getBoundingClientRect();
+    if(w.bottom<0||w.top>innerHeight||!w.width)return;
+    const c0=w.left+w.width/2,c1=w.top+w.height/2,a=Math.atan2(my-c1,mx-c0),d=Math.min(1,Math.hypot(mx-c0,my-c1)/120),m=w.width*.22*d;
+    p.style.transform=`translate(${Math.cos(a)*m}px,${Math.sin(a)*m}px)`;
+  });
+}
+
+/* ---------- wall of love ---------- */
+let postStars=5,lastPost=0;
+const PC=['var(--blue)','var(--mint)','var(--violet)','var(--yellow)'];
+const heart=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" style="--c:${c}" d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>`;
+const sparkle=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" style="--c:${c}" d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>`;
+const DECOR=[[4,6,44,'pink','h',7],[90,4,36,'yellow','s',6],[48,2,30,'mint','s',8],[2,48,34,'yellow','s',9],[94,44,42,'pink','h',7],[6,88,38,'mint','h',8],[88,90,32,'yellow','s',6],[50,94,40,'pink','h',9]];
+const decor=()=>DECOR.map((d,i)=>`<span class="wd" aria-hidden="true" style="left:${d[0]}%;top:${d[1]}%;--sz:${d[2]}px;--t:${d[5]}s;--dl:${-i}s">${d[4]==='h'?heart('var(--'+d[3]+')'):sparkle('var(--'+d[3]+')')}</span>`).join('');
+function polaroid(p,i){
+  const n=Math.max(1,Math.min(5,Math.round(+p.stars)||5)),name=String(p.name||'A visitor').slice(0,30);
+  const tilt=((hash((p.id||'')+p.ts)%9)-4)*1.3;
+  const photo=typeof p.photo==='string'&&p.photo.startsWith('data:image/')?`<img src="${esc(p.photo)}" alt="Photo shared by ${esc(name)}">`:`<div role="img" aria-label="Placeholder picture" style="width:100%;height:100%">${art(hash(name+p.ts)%40+1)}</div>`;
+  const canDel=p.local||owner;
+  return `<figure class="pol" style="--tilt:${tilt.toFixed(1)}deg;--i:${i};--pc:${PC[i%PC.length]};${flyIdx()}"><span class="pin"></span><div class="ph">${photo}</div><figcaption><div class="stars" role="img" aria-label="${n} out of 5 stars">${'★'.repeat(n)}${'☆'.repeat(5-n)}</div><p class="note">${esc(String(p.text||'').slice(0,160))}</p><div class="who">${esc(name)}${p.item?' · '+esc(String(p.item).slice(0,60)):''}${p.local?' · on this device':''}</div>${canDel?`<button class="delp" type="button" data-delpost="${esc(p.id)}" aria-label="Remove this note">Remove</button>`:''}</figcaption></figure>`;
+}
+function renderWall(){
+  const all=[...local].sort((a,b)=>(b.ts||0)-(a.ts||0));
+  const blank=`<div class="pol blank" role="button" tabindex="0" data-pinopen style="--tilt:-2deg"><span class="pin" style="--pc:var(--mint)"></span><div><b>Your note goes here</b><p>Write a note, add a star rating and, if you like, a photo.</p></div></div>`;
+  $('#pols').innerHTML=decor()+(all.length?all.map(polaroid).join(''):blank.repeat(3));
+  if(!all.length){const bl=$$('#pols .pol.blank');if(bl[1])bl[1].style.setProperty('--tilt','2.5deg');if(bl[2])bl[2].style.setProperty('--tilt','-1deg')}
+  applySaved($('#pols'));
+}
+function wallNote(msg){const n=$('#wallNote');n.textContent=msg;n.hidden=!msg}
+function drawStars(){
+  $('#starpick').innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-star="${i}" aria-label="${i} star${i>1?'s':''}" aria-pressed="${i<=postStars}">${i<=postStars?'★':'☆'}</button>`).join('');
+}
+function shrink(file,max=360){
+  return new Promise((res,rej)=>{
+    const img=new Image(),u=URL.createObjectURL(file);
+    img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.72))};
+    img.onerror=()=>{URL.revokeObjectURL(u);rej()};img.src=u;
+  });
+}
+function openPost(){
+  $('#postNote').textContent=consent==='all'?'Notes are saved on this device when you accept optional storage.':'Notes stay for this session unless you accept optional storage.';
+  $('#postLb').hidden=false;setTimeout(()=>$('#pName').focus(),50);
+}
+async function submitPost(){
+  const now=Date.now();
+  if(!$('#pAgree').checked)return toast('Please tick the box to agree before posting.');
+  if(now-lastPost<15000)return toast('One moment before posting again.');
+  const text=$('#pText').value.trim().slice(0,160);
+  if(!text)return toast('Write a short note first.');
+  const name=$('#pName').value.trim().slice(0,30)||'A visitor',item=$('#pItem').value.slice(0,60);
+  let photo='';const f=$('#pPhoto').files[0];
+  if(f){try{photo=await shrink(f)}catch(e){toast('Could not read that photo, pinning without it.')}}
+  const post={id:'l'+now,name,text,item,stars:postStars,photo,ts:now,local:true,agreed:true};
+  lastPost=now;
+  local.unshift(post);local=local.slice(0,12);
+  if(consent==='all')keep('dp-wall',local);
+  renderWall();closeLb();$('#postForm').reset();postStars=5;drawStars();
+  toast(consent==='all'?'Pinned on this device.':'Pinned for this session.');
+}
+
+/* ---------- owner email + password lock (with show/hide toggle) ---------- */
+const ITER=200000;
+const b64=u=>btoa(String.fromCharCode(...u));
+async function hashPw(pw,saltB64,iter){
+  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  const salt=Uint8Array.from(atob(saltB64),c=>c.charCodeAt(0));
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},key,256);
+  return b64(new Uint8Array(bits));
+}
+async function getLock(){
+  try{
+    const d=await idbAll();
+    if(d.lock&&d.lock.salt&&d.lock.hash)return d.lock;
+  }catch(e){}
+  if(OWNER_TEMPLATE.defaultPassword){
+    const salt='T2RkRm9ybXNTYWx0MTIzNA==';
+    return {salt,hash:await hashPw(OWNER_TEMPLATE.defaultPassword,salt,ITER),iter:ITER};
+  }
+  return null;
+}
+function resetPwInputs(){
+  ['lkPw','lkPw2'].forEach(id=>{
+    const inp=$('#'+id);if(inp)inp.type='password';
+    const btn=$(`[data-pw-for="${id}"]`);
+    if(btn){btn.textContent='Show';btn.setAttribute('aria-pressed','false')}
+  });
+}
+function emailMatches(inputEmail){
+  const expected=String(OWNER_TEMPLATE.ownerEmail||'').trim().toLowerCase();
+  const given=String(inputEmail||'').trim().toLowerCase();
+  if(!given||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(given))return false;
+  if(!expected||expected==='your-email@example.com')return true;
+  return given===expected;
+}
+
+let lockMode='unlock',lockFails=0,lockUntil=0,taps=[];
+async function startUnlock(change){
+  if(owner&&!change)return toast('Editing is already unlocked.');
+  const rec=change?null:await getLock();
+  lockMode=rec?'unlock':'set';
+  resetPwInputs();
+  $('#lkTitle').textContent=lockMode==='set'?(change?'Change edit password':'Set edit password'):'Unlock editing';
+  $('#lkNote').textContent=lockMode==='set'
+    ?'Enter your owner email and choose a password (at least 8 characters). Tap the logo 5 times anytime to unlock.'
+    :'Enter your owner email and edit password to unlock editing.';
+  $('#lkEmail').value=ownerEmailSession||(OWNER_TEMPLATE.ownerEmail&&OWNER_TEMPLATE.ownerEmail!=='your-email@example.com'?OWNER_TEMPLATE.ownerEmail:'');
+  $('#lkRow2').hidden=lockMode!=='set';
+  $('#lkGo').textContent=lockMode==='set'?'Save & unlock':'Unlock';
+  $('#lkPw').value='';$('#lkPw2').value='';
+  $('#lockLb').hidden=false;setTimeout(()=>$('#lkEmail').focus(),50);
+}
+function doUnlock(emailVal){
+  acct=true;unlocked=true;ownerEmailSession=emailVal.trim();
+  try{sessionStorage.setItem('dp-unl','1');sessionStorage.setItem('dp-oemail',ownerEmailSession)}catch(e){}
+  closeLb();showOwner();toast('Editing unlocked. Click "Edit site" in the header.');
+}
+function lockAgain(){
+  unlocked=false;
+  try{sessionStorage.removeItem('dp-unl')}catch(e){}
+  if(editing)setEditing(false);
+  closeLb();showPanel('');showOwner();toast('Editing locked.');
+}
+async function submitLock(){
+  const em=$('#lkEmail').value.trim();
+  const pw=$('#lkPw').value;
+  if(!emailMatches(em)){
+    return toast('Enter a valid owner email matching your template settings.');
+  }
+  try{
+    if(lockMode==='set'){
+      if(pw.length<8)return toast('Use at least 8 characters for the password.');
+      if(pw!==$('#lkPw2').value)return toast('The two passwords do not match.');
+      const salt=b64(crypto.getRandomValues(new Uint8Array(16)));
+      const rec={salt,hash:await hashPw(pw,salt,ITER),iter:ITER,email:em.toLowerCase(),ts:Date.now()};
+      await idbPut('lock',rec);
+      lockFails=0;
+      toast('Edit password saved.');
+      doUnlock(em);
+    }else{
+      if(Date.now()<lockUntil)return toast('Too many tries. Wait a moment and try again.');
+      const rec=await getLock();
+      if(!rec)return toast('Could not read password lock.');
+      const h=await hashPw(pw,rec.salt,rec.iter||ITER);
+      if(h===rec.hash){lockFails=0;doUnlock(em)}
+      else{
+        lockFails++;
+        if(lockFails>=5)lockUntil=Date.now()+30000*(lockFails-4);
+        toast('Incorrect email or password.');
+      }
+    }
+  }catch(e){toast('Could not verify password.')}
+}
+
+/* ---------- init ---------- */
+async function initLocal(){
+  standalone=true;
+  try{
+    unlocked=sessionStorage.getItem('dp-unl')==='1';
+    ownerEmailSession=sessionStorage.getItem('dp-oemail')||'';
+    if(unlocked)acct=true;
+  }catch(e){}
+  const d=await idbAll();
+  saved=d;
+  biz=mergeBiz(d.biz);
+  applyAllSaved();
+  showOwner();
+}
+
+/* ---------- clicks ---------- */
+let resetArmed=0;
+document.addEventListener('click',e=>{
+  const t=e.target;let b;
+
+  // Show / Hide password toggle
+  if(b=t.closest('[data-pw-for]')){
+    const inp=$('#'+b.dataset.pwFor);
+    if(inp){
+      const show=inp.type==='password';
+      inp.type=show?'text':'password';
+      b.textContent=show?'Hide':'Show';
+      b.setAttribute('aria-pressed',String(show));
+    }
+    return;
+  }
+
+  // 5 taps on logo opens unlock/password modal
+  if(t.closest('.logo')){
+    const now=Date.now();taps=taps.filter(x=>now-x<4000);taps.push(now);
+    if(taps.length>=5){taps=[];e.preventDefault();startUnlock(false);return}
+  }
+
+  if(editing&&t.closest('a')&&t.closest('[data-edit]'))e.preventDefault();
+  const sl=editing&&owner&&t.closest('.slot');
+  if(sl){
+    e.preventDefault();e.stopPropagation();
+    if(tool==='eye')eyeClick(e,sl,t);else if(tool==='alt')openAlt(sl.dataset.slot);else pickFor(sl);
+    return;
+  }
+  if(editing&&t.closest('[data-edit],.ff,.fb')&&!t.closest('button,[data-flip]'))return;
+  if(t.closest('#cartBtn'))return showPanel('cart');
+  if(t.closest('#themeBtn')){if(owner)showPanel('themeD');return}
+  if(t.closest('[data-closepanel]')||t.closest('#scrim'))return showPanel('');
+  if(t.closest('#menuBtn')){const o=!$('#nav').classList.contains('open');$('#nav').classList.toggle('open',o);$('#menuBtn').setAttribute('aria-expanded',String(o));$('#menuBtn').setAttribute('aria-label',o?'Close menu':'Open menu');return}
+  if(t.closest('#editBtn')){if(owner)setEditing(!editing);return}
+  if(t.closest('#doneEdit'))return setEditing(false);
+  if(t.closest('#eyeBtn')){if(owner)setTool(tool==='eye'?null:'eye');return}
+  if(t.closest('#altBtn')){if(owner)setTool(tool==='alt'?null:'alt');return}
+  if(t.closest('#lockBtn'))return lockAgain();
+  if(t.closest('#pwBtn')){if(owner)startUnlock(true);return}
+  if(t.closest('#bizBtn'))return openBiz();
+  if(t.closest('#ordBtn'))return openOrd();
+  if(t.closest('#oNew')){$('#oCode').value=newCode();return}
+  if(b=t.closest('[data-editord]')){const o=orders.find(x=>x.code===b.dataset.editord);if(o){$('#oCode').value=o.code;$('#oStatus').value=o.status;$('#oPay').value=o.payment;$('#oTrack').value=o.tracking||'';$('#oNote').value=o.note||''}return}
+  if(b=t.closest('[data-delord]')){
+    if(delArm!==b.dataset.delord){delArm=b.dataset.delord;b.textContent='Click again to delete';return}
+    delArm='';orders=orders.filter(x=>x.code!==b.dataset.delord);keep('dp-orders',orders);drawOrders();toast('Order deleted');return;
+  }
+  if(t.closest('#resetEdits')){
+    if(!owner)return;
+    const rb=$('#resetEdits');
+    if(!resetArmed){resetArmed=1;rb.textContent='Click again to erase edits';setTimeout(()=>{resetArmed=0;rb.textContent='Reset site to defaults'},5000);return}
+    resetArmed=0;rb.textContent='Reset site to defaults';
+    idbClear().then(()=>location.reload());
+    return;
+  }
+  if(t.closest('#cookieSet')){consent=null;drawConsent();return}
+  if(b=t.closest('[data-consent]'))return setConsent(b.dataset.consent);
+  if(t.closest('#noPay'))return toast('Checkout opens soon. Check back shortly.');
+  if(b=t.closest('[data-preset]')){if(owner){applyTheme(THEMES[b.dataset.preset]);persist('theme',{...theme});drawTheme()}return}
+  if(b=t.closest('[data-add]')){const id=b.dataset.add;cart[id]=(cart[id]||0)+1;drawCart();flyToCart(b);toast(titleOf(find(SHOP,id))+' added');return}
+  if(b=t.closest('[data-inc]')){cart[b.dataset.inc]++;return drawCart()}
+  if(b=t.closest('[data-dec]')){const id=b.dataset.dec;if(--cart[id]<=0)delete cart[id];return drawCart()}
+  if(b=t.closest('[data-open]'))return openLb(b.dataset.open);
+  if(t.closest('[data-close]')||t.classList.contains('lb')){closeLb();return}
+  if(b=t.closest('.chip')){
+    const g=b.dataset.group,c=b.dataset.filter;
+    $$(`.chip[data-group="${g}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    const grid=$(g==='work'?'#workGrid':'#shopGrid');
+    $$('.card',grid).forEach(cd=>cd.hidden=!(c==='All'||cd.dataset.cat===c));
+    if(g==='shop'){grid.classList.remove('toss');void grid.offsetWidth;grid.classList.add('toss')}
+    return;
+  }
+  if(b=t.closest('[data-flip]')){
+    if(editing)return;
+    const card=b.closest('.fact'),ff=$('.ff',card),fb=$('.fb',card),back=fb.hidden;
+    fb.hidden=!back;ff.hidden=back;
+    if(card.animate&&!RM)card.animate([{transform:'rotateY(90deg) scale(.9)'},{transform:'none'}],{duration:320,easing:'ease-out'});
+    return;
+  }
+  if(b=t.closest('[data-rmfact]')){if(!owner)return;facts.splice(+b.dataset.rmfact,1);persist('facts',facts);renderFacts();return}
+  if(t.closest('#addFact')){if(!owner)return;if(facts.length>=12)return toast('That is plenty of fun facts.');facts.push(['A new fun fact','The flip side of it']);persist('facts',facts);renderFacts();return}
+  if(t.closest('#chaos')){const bu=$('#bubble');bu.textContent=LINES[Math.floor(Math.random()*LINES.length)];bu.classList.remove('shake');void bu.offsetWidth;bu.classList.add('shake');return}
+  if(t.closest('#addStk')){addSticker();return}
+  if(t.closest('#saveStk')){saveBoardLayout();return}
+  if(t.closest('#pinBtn')||t.closest('[data-pinopen]'))return openPost();
+  if(b=t.closest('[data-star]')){postStars=+b.dataset.star;drawStars();return}
+  if(b=t.closest('[data-delpost]')){
+    const id=b.dataset.delpost;
+    if(local.some(p=>p.id===id)){local=local.filter(p=>p.id!==id);if(consent==='all')keep('dp-wall',local);renderWall()}
+    return;
+  }
+  if(t.closest('#copyMail')){
+    const m=$('#mail');
+    if(!String(biz.email||'').trim())return toast('No email address has been added yet.');
+    (navigator.clipboard?navigator.clipboard.writeText(m.textContent):Promise.reject()).then(()=>toast('Email address copied')).catch(()=>{const r=document.createRange();r.selectNodeContents(m);getSelection().removeAllRanges();getSelection().addRange(r);toast('Selected. Press copy on your device.')});
+    return;
+  }
+});
+
+let thT=0;
+document.addEventListener('input',e=>{
+  const k=e.target.dataset&&e.target.dataset.cp;
+  if(k&&owner&&HEX.test(e.target.value)){applyTheme({[k]:e.target.value});clearTimeout(thT);thT=setTimeout(()=>persist('theme',{...theme}),600)}
+});
+document.addEventListener('submit',e=>{
+  const id=e.target.id;
+  if(['postForm','altForm','bizForm','ordMgr','ordForm','lockForm'].includes(id))e.preventDefault();
+  if(id==='postForm')submitPost();
+  if(id==='altForm')saveAlt();
+  if(id==='lockForm')submitLock();
+  if(id==='bizForm'&&owner)saveBiz();
+  if(id==='ordMgr'&&owner)saveOrder();
+  if(id==='ordForm')lookup();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeLb();showPanel('')}
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches){
+    if(e.target.matches('[data-open]')){e.preventDefault();openLb(e.target.dataset.open)}
+    else if(e.target.matches('[data-flip]')&&!editing){e.preventDefault();e.target.click()}
+    else if(e.target.matches('[data-pinopen]')){e.preventDefault();openPost()}
+  }
+});
+
+/* ---------- rotating word ---------- */
+let wi=0;
+setInterval(()=>{if(RM)return;const s=$('#swap');if(!s)return;wi=(wi+1)%WORDS.length;s.textContent=WORDS[wi];s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop')},2200);
+
+/* ---------- start ---------- */
+applyTheme(THEMES.Pop);
+render();route();drawCart();drawConsent();
+initLocal();
+})();
+</script>
+</body>
+</html>
