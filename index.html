@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -339,7 +340,7 @@ body.editing .edonly{display:block}
         </div>
       </div>
       <div class="collage" id="collage">
-        <div class="mascot" id="mascot" title="Poke me"><div class="slot" data-slot="hero" data-seed="3" data-alt="Featured illustration"></div></div>
+        <div class="mascot" id="mascot" title="Poke me"><div class="slot" data-slot="hero" data-src="Clash Royal Goblin GIF.gif" data-seed="3" data-alt="Featured illustration"></div></div>
         <div class="sh" style="left:30%;top:12%;width:9%;aspect-ratio:1;--rot:12deg;--t:6s" data-d="1.4"><i class="star" style="background:var(--yellow)"></i></div>
         <div class="sh" style="left:58%;top:6%;width:8%;aspect-ratio:1;--rot:-10deg;--t:7s;--dl:-2s" data-d="1.8"><i class="tri"></i></div>
         <div class="sh" style="left:42%;top:84%;width:7%;aspect-ratio:1;--t:6s;--dl:-1s" data-d="2"><i class="dot" style="background:var(--mint)"></i></div>
@@ -702,7 +703,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const money=n=>CONFIG.currency+Number(n).toLocaleString('en-IN');
 const find=(list,id)=>list.find(x=>x.id===id);
 const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
-const safeUrl=u=>typeof u==='string'&&/^(\/_blob\/|https?:\/\/|data:image\/)/.test(u);
+const safeUrl=u=>typeof u==='string'&&/^(?!\/\/|javascript:|data:(?!image\/))(\/_blob\/|https?:\/\/|data:image\/|[A-Za-z0-9_%./-]+\.(?:gif|png|jpe?g|webp|avif|svg)(?:\?.*)?$)/i.test(u);
 const httpsUrl=u=>typeof u==='string'&&/^https:\/\/[^\s]+$/.test(u);
 const store=(k,fb)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?fb:v}catch(e){return fb}};
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -843,7 +844,7 @@ function paintEyes(el){
 }
 function applySaved(root=document){
   $$('.slot[data-slot]',root).forEach(el=>{
-    const k=el.dataset.slot,u=saved['i:'+k],alt=saved['a:'+k]!=null?saved['a:'+k]:(el.dataset.alt||'');
+    const k=el.dataset.slot,u=saved['i:'+k]||el.dataset.src,alt=saved['a:'+k]!=null?saved['a:'+k]:(el.dataset.alt||'');
     const cur=el.firstElementChild;
     if(u&&safeUrl(u)){
       if(!(cur&&cur.tagName==='IMG'&&cur.getAttribute('src')===u))el.innerHTML=`<img src="${esc(u)}" alt="">`;
